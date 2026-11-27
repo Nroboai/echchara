@@ -1566,7 +1566,7 @@ function analyzeWebsite(url, content){
 /* Your deployed inspector (worker/README.md), e.g. 'https://echchara-inspector.<you>.workers.dev'.
    Empty: the browser still checks DNS and domain age, but cannot open other websites (CORS),
    so unknown sites are shown as "Unverified" rather than "Looks safe". */
-const INSPECTOR_API_URL = '';
+const INSPECTOR_API_URL = 'https://echchara-inspector.nikhil-n1114.workers.dev';
 const liveCfg = () => ({inspector:INSPECTOR_API_URL, doh:'https://dns.google/resolve', rdap:'https://rdap.org/domain/', ...(store.get('ec-live-cfg',{})||{})});
 async function getJSON(url, ms){
   const c=new AbortController(), tm=setTimeout(()=>c.abort(), ms);
@@ -1581,7 +1581,7 @@ async function dohQ(name, type){
 }
 async function dnsCheck(domain){
   const [a,aaaa,mx,txt,dm]=await Promise.all([dohQ(domain,'A'),dohQ(domain,'AAAA'),dohQ(domain,'MX'),dohQ(domain,'TXT'),dohQ('_dmarc.'+domain,'TXT')]);
-  return {nx:a.nx&&aaaa.nx&&mx.nx, a:a.data, aaaa:aaaa.data, mx:mx.data.map(x=>x.split(' ').pop().replace(/\.$/,'')),
+  return {nx:a.nx&&aaaa.nx&&mx.nx, a:a.data, aaaa:aaaa.data, mx:mx.data.map(x=>x.split(' ').pop().replace(/\.$/,'')).filter(Boolean),
     spf:txt.data.find(x=>/^v=spf1/i.test(x))||null, dmarc:dm.data.find(x=>/^v=dmarc1/i.test(x))||null};
 }
 async function rdapCheck(domain){
@@ -1600,7 +1600,7 @@ async function inspectLive(input){
   let host; try{ host=new URL(url).hostname; }catch(e){ return {ok:false, input:url, error:'bad_url'}; }
   const c=liveCfg(); let why=c.inspector?'inspector_unreachable':'no_inspector';
   if(typeof navigator!=='undefined' && navigator.onLine===false) why='offline';
-  else if(c.inspector){ try{ const j=await getJSON(c.inspector+(c.inspector.includes('?')?'&':'?')+'url='+encodeURIComponent(url), 20000); if(j && j.ok) return j; }catch(e){} }
+  else if(c.inspector){ try{ const j=await getJSON(c.inspector+(c.inspector.includes('?')?'&':'?')+'url='+encodeURIComponent(url), 20000); if(j && j.ok){ if(!j.rdap && j.finalUrl){ try{ j.rdap=await rdapCheck(regOf(new URL(j.finalUrl).hostname).reg); }catch(e){} } return j; } }catch(e){} }  // rdap.org refuses Cloudflare Worker IPs, so domain age comes from the browser
   const out={ok:true, source:'browser', input:url, finalUrl:url, chain:[], page:null, fetchError:why, dns:null, rdap:null, threat:[]};
   const r=regOf(host); if(r.isIP || why==='offline') return out;
   Object.assign(out, await domainCheck(r.reg));

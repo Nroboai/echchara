@@ -149,7 +149,7 @@ export async function dnsReport(domain, doh) {
   const [a, aaaa, mx, txt, dm] = await Promise.all([q(domain, 'A'), q(domain, 'AAAA'), q(domain, 'MX'), q(domain, 'TXT'), q('_dmarc.' + domain, 'TXT')]);
   return {
     nx: a.nx && aaaa.nx && mx.nx, a: a.data, aaaa: aaaa.data,
-    mx: mx.data.map(x => x.split(' ').pop().replace(/\.$/, '')),
+    mx: mx.data.map(x => x.split(' ').pop().replace(/\.$/, '')).filter(Boolean),  // null MX "0 ." means no mail
     spf: txt.data.find(x => /^v=spf1/i.test(x)) || null, dmarc: dm.data.find(x => /^v=dmarc1/i.test(x)) || null,
   };
 }
