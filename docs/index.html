@@ -2071,7 +2071,7 @@ function runScan(ask){
 }
 
 /* ======================= Extra checkers: QR code & job offers ======================= */
-const SITE_URL = 'https://manishshetty-17.github.io/echchara/';
+const SITE_URL = 'https://nroboai.github.io/echchara/';
 const scriptCache = {};
 function loadScript(src){ if(!scriptCache[src]) scriptCache[src]=new Promise((res,rej)=>{ const s=document.createElement('script'); s.src=src; s.onload=res; s.onerror=()=>{ delete scriptCache[src]; rej(new Error('load')); }; document.head.appendChild(s); }); return scriptCache[src]; }
 const JSQR_SRC='https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js';

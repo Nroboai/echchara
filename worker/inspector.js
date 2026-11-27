@@ -255,7 +255,7 @@ async function cfRdap(domain) {
   return r.ok ? r.json() : null;
 }
 function corsHeaders(req, env) {
-  const allowed = (env.ALLOWED_ORIGINS || 'https://manishshetty-17.github.io,http://localhost:8765,http://127.0.0.1:8765').split(',').map(s => s.trim());
+  const allowed = (env.ALLOWED_ORIGINS || 'https://nroboai.github.io,https://manishshetty-17.github.io,http://localhost:8765,http://127.0.0.1:8765').split(',').map(s => s.trim());
   const origin = req.headers.get('origin');
   return { 'access-control-allow-origin': allowed.includes('*') ? '*' : (allowed.includes(origin) ? origin : allowed[0]), 'access-control-allow-methods': 'GET, OPTIONS', 'access-control-max-age': '86400', vary: 'origin' };
 }

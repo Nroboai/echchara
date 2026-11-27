@@ -4,7 +4,7 @@ compatibility_date = "2025-06-01"
 
 [vars]
 # Websites allowed to call the inspector from a browser (comma-separated).
-ALLOWED_ORIGINS = "https://manishshetty-17.github.io"
+ALLOWED_ORIGINS = "https://nroboai.github.io,https://manishshetty-17.github.io"
 
 # Optional threat-intel keys are secrets, not vars:
 #   npx wrangler secret put GSB_API_KEY        (Google Safe Browsing v4)
