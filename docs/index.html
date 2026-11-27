@@ -217,6 +217,8 @@ mark.high{background:var(--danger-bg); border-color:var(--danger)} mark.mid{back
 .res-ic svg{width:26px; height:26px}
 .res-ic.safe{background:var(--safe-bg); color:var(--safe)} .res-ic.warn{background:var(--warn-bg); color:var(--warn)} .res-ic.danger{background:var(--danger-bg); color:var(--danger)} .res-ic.none{background:var(--sunk); color:var(--muted)}
 .res-t{font-size:1.6rem; font-weight:700; letter-spacing:-.02em}
+.res-t.unv{color:var(--warn)} .res-ic.unv{background:var(--warn-bg); color:var(--warn)} .badge.unv{color:var(--warn); background:var(--warn-bg); border-color:var(--warn-line)}
+.deep{display:grid; gap:10px} .deep section{border:1px solid var(--line); border-radius:8px; padding:10px 12px; min-width:0} .deep h4{margin:0 0 6px; font-size:.86rem; color:var(--ink2)} .deep p,.deep li{font-size:.88rem; margin:3px 0; overflow-wrap:anywhere} .deep ol{margin:0; padding-left:20px} .deep .chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:6px} .deep .lk{font-family:var(--f-mono,monospace); font-size:.82rem}
 .res-t.safe{color:var(--safe)} .res-t.ctx{color:var(--warn)} .res-ic.ctx{background:var(--warn-bg); color:var(--warn)} .badge.ctx{color:var(--warn); background:var(--warn-bg); border-color:var(--warn-line)} .cq.on{background:var(--ink); color:var(--bg); border-color:var(--ink)}
 .drv{display:grid; gap:8px} .drv-r{display:grid; grid-template-columns:minmax(0,1.4fr) minmax(60px,1fr) 40px; gap:10px; align-items:center; font-size:.88rem} .drv-l{min-width:0; overflow-wrap:anywhere} .drv-b{height:8px; background:var(--sunk); border-radius:4px; overflow:hidden} .drv-b i{display:block; height:100%; border-radius:4px} .drv-n{text-align:right; font-variant-numeric:tabular-nums; font-weight:600}
 .jr{display:grid; grid-template-columns:repeat(auto-fit,minmax(118px,1fr)); gap:8px} .jr .ja{display:none} .jn{min-width:0; border:1px solid var(--line); border-top:4px solid var(--c); border-radius:10px; padding:10px 12px; background:var(--surface)} .jn .k{font-size:.72rem; color:var(--muted); font-weight:600; text-transform:uppercase; letter-spacing:.04em} .jn b{display:block; font-size:1.25rem; color:var(--c); font-variant-numeric:tabular-nums} .jn p{font-size:.8rem; color:var(--ink2); margin-top:4px; overflow-wrap:anywhere} .ja{flex:none; align-self:center; color:var(--muted); padding:0 4px}
@@ -1062,7 +1064,7 @@ const I18N = {
   'web.note':'Echchara never visits the site. It checks the address, and the page content only if you paste it.',
   'shot.drop':'Drop a screenshot of an SMS, chat or web page','shot.pick':'Choose image','shot.note':'Built-in text recognition (OCR) reads Kannada and English text in the image on your device, then every engine scores it.',
   'btn.scan':'Scan','btn.clear':'Clear','hint.live':'Results update as you type','marked.h':'What we found in the text',
-  'v.safe':'Looks safe','v.ctx':'Needs context','v.ctxSub':'Not enough evidence either way. Answer two quick questions below.','v.warn':'Suspicious','v.danger':'Dangerous','v.none':'Nothing checked yet',
+  'v.safe':'Looks safe','v.ctx':'Needs context','v.ctxSub':'Not enough evidence either way. Answer two quick questions below.','v.unv':'Unverified · Needs caution','v.unvSub':'Echchara could not inspect the live website. Do not treat it as safe.','v.warn':'Suspicious','v.danger':'Dangerous','v.none':'Nothing checked yet',
   'v.safeSub':'No strong scam signals. If money is involved, still confirm with the sender.','v.warnSub':'Several warning signs. Verify through the official app before you act.','v.dangerSub':'This is very likely a scam. Do not click, pay or share anything.','v.noneSub':'Paste a message on the left or pick an example.',
   'risk':'Risk score','eng.h':'Analysis','sig.rules':'Pattern engine','sig.ml':'ML classifier','sig.type':'Scam type','sum.h':'Summary','sig.na':'Not used for links',
   'ai.sum':'AI summary','ai.type':'Type','ai.imp':'Pretending to be','ai.listen':'Read aloud','ai.stop':'Stop','ai.retry':'Try again',
@@ -1110,7 +1112,7 @@ const I18N = {
   'web.note':'ಎಚ್ಚರ ಸೈಟ್ ಅನ್ನು ತೆರೆಯುವುದಿಲ್ಲ. ವಿಳಾಸವನ್ನು, ಮತ್ತು ನೀವು ಅಂಟಿಸಿದರೆ ಮಾತ್ರ ವಿಷಯವನ್ನು ಪರಿಶೀಲಿಸುತ್ತದೆ.',
   'shot.drop':'SMS, ಚಾಟ್ ಅಥವಾ ವೆಬ್ ಪುಟದ ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ಇಲ್ಲಿ ಹಾಕಿ','shot.pick':'ಚಿತ್ರ ಆಯ್ಕೆಮಾಡಿ','shot.note':'ಅಂತರ್ನಿರ್ಮಿತ ಪಠ್ಯ ಗುರುತಿಸುವಿಕೆ (OCR) ಚಿತ್ರದಲ್ಲಿನ ಕನ್ನಡ ಮತ್ತು ಇಂಗ್ಲಿಷ್ ಪಠ್ಯವನ್ನು ನಿಮ್ಮ ಸಾಧನದಲ್ಲೇ ಓದುತ್ತದೆ, ನಂತರ ಎಲ್ಲ ಎಂಜಿನ್‌ಗಳು ಅಂಕ ನೀಡುತ್ತವೆ.',
   'btn.scan':'ಪರಿಶೀಲಿಸಿ','btn.clear':'ಅಳಿಸಿ','hint.live':'ಟೈಪ್ ಮಾಡುತ್ತಿದ್ದಂತೆ ಫಲಿತಾಂಶ','marked.h':'ಪಠ್ಯದಲ್ಲಿ ಕಂಡುಬಂದದ್ದು',
-  'v.safe':'ಸುರಕ್ಷಿತವಾಗಿ ಕಾಣುತ್ತದೆ','v.ctx':'ಸಂದರ್ಭ ಬೇಕು','v.ctxSub':'ಯಾವುದೇ ತೀರ್ಮಾನಕ್ಕೆ ಸಾಕಷ್ಟು ಪುರಾವೆ ಇಲ್ಲ. ಕೆಳಗಿನ ಎರಡು ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸಿ.','v.warn':'ಅನುಮಾನಾಸ್ಪದ','v.danger':'ಅಪಾಯಕಾರಿ','v.none':'ಇನ್ನೂ ಏನೂ ಪರಿಶೀಲಿಸಿಲ್ಲ',
+  'v.safe':'ಸುರಕ್ಷಿತವಾಗಿ ಕಾಣುತ್ತದೆ','v.ctx':'ಸಂದರ್ಭ ಬೇಕು','v.ctxSub':'ಯಾವುದೇ ತೀರ್ಮಾನಕ್ಕೆ ಸಾಕಷ್ಟು ಪುರಾವೆ ಇಲ್ಲ. ಕೆಳಗಿನ ಎರಡು ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸಿ.','v.unv':'ಪರಿಶೀಲಿಸಲಾಗಿಲ್ಲ · ಎಚ್ಚರಿಕೆ ಬೇಕು','v.unvSub':'ಎಚ್ಚರಕ್ಕೆ ಲೈವ್ ವೆಬ್‌ಸೈಟ್ ಪರಿಶೀಲಿಸಲಾಗಲಿಲ್ಲ. ಇದನ್ನು ಸುರಕ್ಷಿತ ಎಂದು ಭಾವಿಸಬೇಡಿ.','v.warn':'ಅನುಮಾನಾಸ್ಪದ','v.danger':'ಅಪಾಯಕಾರಿ','v.none':'ಇನ್ನೂ ಏನೂ ಪರಿಶೀಲಿಸಿಲ್ಲ',
   'v.safeSub':'ಬಲವಾದ ವಂಚನೆಯ ಲಕ್ಷಣಗಳಿಲ್ಲ. ಹಣದ ವಿಷಯವಿದ್ದರೆ ಕಳುಹಿಸಿದವರೊಂದಿಗೆ ಖಚಿತಪಡಿಸಿ.','v.warnSub':'ಹಲವು ಎಚ್ಚರಿಕೆಯ ಲಕ್ಷಣಗಳಿವೆ. ಕ್ರಮ ಕೈಗೊಳ್ಳುವ ಮೊದಲು ಅಧಿಕೃತ ಆ್ಯಪ್‌ನಲ್ಲಿ ಪರಿಶೀಲಿಸಿ.','v.dangerSub':'ಇದು ಬಹುತೇಕ ವಂಚನೆ. ಕ್ಲಿಕ್ ಮಾಡಬೇಡಿ, ಪಾವತಿಸಬೇಡಿ, ಏನನ್ನೂ ಹಂಚಿಕೊಳ್ಳಬೇಡಿ.','v.noneSub':'ಎಡಭಾಗದಲ್ಲಿ ಸಂದೇಶ ಅಂಟಿಸಿ ಅಥವಾ ಉದಾಹರಣೆ ಆಯ್ಕೆಮಾಡಿ.',
   'risk':'ಅಪಾಯ ಅಂಕ','eng.h':'ವಿಶ್ಲೇಷಣೆ','sig.rules':'ಮಾದರಿ ಎಂಜಿನ್','sig.ml':'ML ವರ್ಗೀಕರಣ','sig.type':'ವಂಚನೆಯ ಪ್ರಕಾರ','sum.h':'ಸಾರಾಂಶ','sig.na':'ಲಿಂಕ್‌ಗೆ ಬಳಸುವುದಿಲ್ಲ',
   'ai.sum':'AI ಸಾರಾಂಶ','ai.type':'ಪ್ರಕಾರ','ai.imp':'ಇವರಂತೆ ನಟನೆ','ai.listen':'ಗಟ್ಟಿಯಾಗಿ ಓದಿ','ai.stop':'ನಿಲ್ಲಿಸಿ','ai.retry':'ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ',
@@ -1168,6 +1170,71 @@ function regOf(host){
   return {isIP, labels, reg:labels.slice(-rc).join('.'), regLabel:labels[labels.length-rc]||'', tld:labels.slice(-(rc-1)).join('.'), sub:labels.slice(0,-rc).join('.')};
 }
 const BANK_BRANDS = ['sbi','onlinesbi','hdfcbank','hdfc','icicibank','icici','axisbank','kotak','canarabank','karnatakabank','unionbank','bankofbaroda'];
+
+/* ======================= Betting / gambling detection ======================= */
+const BET_GAMES = [
+  ['casino',/\bcasinos?\b|ಕ್ಯಾಸಿನೊ/i], ['betting',/\bbett?ing\b|\bsports ?book\b|\bbookie\b|\bbet(ting)? ?id\b|\bcricket ?id\b|\bonline ?book\b|ಬೆಟ್ಟಿಂಗ್/i],
+  ['Aviator',/\baviator\b/i], ['Teen Patti',/\bteen ?patti\b|ತೀನ್ ?ಪತ್ತಿ|ಟೀನ್ ?ಪಟ್ಟಿ/i], ['rummy',/\brummy\b|ರಮ್ಮಿ/i], ['Andar Bahar',/\bandar ?bahar\b/i],
+  ['satta',/\bsatta\b|ಸಟ್ಟಾ/i], ['matka',/\bmatka\b|ಮಟ್ಕಾ/i], ['colour prediction',/\bcolou?r ?prediction\b|\bwin ?go\b|\bbig ?small\b/i], ['Dragon Tiger',/\bdragon ?tiger\b/i],
+  ['roulette',/\broulette\b/i], ['poker',/\bpoker\b/i], ['baccarat',/\bbaccarat\b/i], ['blackjack',/\bblack ?jack\b/i], ['slots',/\b(online|slot) ?(slots?|games?|machines?)\b/i],
+  ['jackpot',/\bjackpot\b/i], ['lottery',/\blotter(y|ies)\b|ಲಾಟರಿ/i], ['fantasy betting',/\bfantasy (cricket|team|league)\b[^.]{0,60}\b(cash|money|win|₹)/i], ['gambling',/\bgambl(e|ing)\b|ಜೂಜು/i],
+];
+const BET_BRANDS = ['1xbet','1win','parimatch','mostbet','melbet','dafabet','betway','4rabet','fun88','10cric','rajabet','lotus365','reddyanna','mahadevbook','betwinner','22bet','jeetwin','babu88','crickex','stake.com','bc.game'];
+const BET_TRAPS = /\b(first|welcome|sign ?up|recharge|referral|deposit) ?bonus\b|\bfirst deposit\b|\bmin(imum)? deposit\b|\binstant withdraw(al)?\b|\bwithdraw(al)? (in|within) \d+ ?(min|minutes|mins)\b|\bwin real (cash|money)\b|\breal money\b|\bearn (₹|rs\.? ?)?\d+ daily\b/i;
+const BET_HOST_WORDS = ['casino','betting','sportsbook','aviator','teenpatti','rummy','andarbahar','satta','matka','colorprediction','colourprediction','wingo','dragontiger','roulette','poker','baccarat','blackjack','jackpot','lottery'];
+function bettingHost(host){
+  const h=(host||'').toLowerCase(), compact=h.replace(/[^a-z0-9]/g,'');
+  return BET_BRANDS.find(b=>h.includes(b)) || BET_HOST_WORDS.find(w=>compact.includes(w)) || (/(^|[^a-z])bets?([^a-z]|$)|bet\d|\dbet/.test(h) ? 'bet' : null);
+}
+function bettingCheck({hosts=[], text='', downloads=[], payLinks=[]}){
+  const games=BET_GAMES.filter(([,re])=>re.test(text)).map(([n])=>n);
+  const brand=BET_BRANDS.find(b=>text.toLowerCase().includes(b));
+  const hostHit=hosts.map(bettingHost).find(Boolean);
+  const apkHit=downloads.some(u=>/\.(apk|xapk|apks)(\?|#|$)/i.test(u) && (bettingHost(u) || games.length));
+  const trap=BET_TRAPS.test(text);
+  const is = !!(hostHit || brand || games.length>=2 || (games.length && trap));
+  const terms=[...new Set([hostHit, brand, ...games].filter(Boolean))].slice(0,5);
+  return {is, strong: is && !!(trap || apkHit || payLinks.length || brand), terms, apkHit, trap};
+}
+const BET_WHY = terms => ({
+  en:`This site offers real-money betting or gambling${terms.length?` (${terms.join(', ')})`:''}. Online betting and real-money games are illegal in India under the Promotion and Regulation of Online Gaming Act, 2025. Deposits are hard to get back, withdrawals are often blocked, and these apps use people’s UPI accounts to move illegal money. Betting APKs from outside the Play Store can also read your SMS and OTPs.`,
+  kn:`ಈ ಸೈಟ್ ಹಣದ ಬೆಟ್ಟಿಂಗ್ ಅಥವಾ ಜೂಜು ನೀಡುತ್ತದೆ${terms.length?` (${terms.join(', ')})`:''}. ಆನ್‌ಲೈನ್ ಗೇಮಿಂಗ್ ಪ್ರಚಾರ ಮತ್ತು ನಿಯಂತ್ರಣ ಕಾಯ್ದೆ 2025 ರ ಅಡಿಯಲ್ಲಿ ಆನ್‌ಲೈನ್ ಬೆಟ್ಟಿಂಗ್ ಮತ್ತು ಹಣದ ಆಟಗಳು ಭಾರತದಲ್ಲಿ ಕಾನೂನುಬಾಹಿರ. ಠೇವಣಿ ಹಣ ವಾಪಸ್ ಸಿಗುವುದು ಕಷ್ಟ, ಹಣ ಹಿಂಪಡೆಯುವುದನ್ನು ಹೆಚ್ಚಾಗಿ ತಡೆಯಲಾಗುತ್ತದೆ, ಮತ್ತು ಅಕ್ರಮ ಹಣ ವರ್ಗಾವಣೆಗೆ ಜನರ UPI ಖಾತೆಗಳನ್ನು ಬಳಸಲಾಗುತ್ತದೆ. ಪ್ಲೇ ಸ್ಟೋರ್ ಹೊರಗಿನ ಬೆಟ್ಟಿಂಗ್ APK ಗಳು ನಿಮ್ಮ SMS ಮತ್ತು OTP ಓದಬಹುದು.`});
+/* labels for live-check findings: kept free of names and numbers so each one has a recorded voice clip */
+const DL = {
+  betting:{en:'Betting or gambling site',kn:'ಬೆಟ್ಟಿಂಗ್ ಅಥವಾ ಜೂಜಿನ ಸೈಟ್'},
+  unver:{en:'Could not inspect the live website',kn:'ಲೈವ್ ವೆಬ್‌ಸೈಟ್ ಪರಿಶೀಲಿಸಲಾಗಲಿಲ್ಲ'},
+  redir:{en:'Redirects to a different website',kn:'ಬೇರೆ ವೆಬ್‌ಸೈಟ್‌ಗೆ ಕರೆದೊಯ್ಯುತ್ತದೆ'},
+  age30:{en:'Website registered in the last month',kn:'ಕಳೆದ ಒಂದು ತಿಂಗಳಲ್ಲಿ ನೋಂದಾಯಿಸಿದ ವೆಬ್‌ಸೈಟ್'},
+  age90:{en:'Website registered in the last three months',kn:'ಕಳೆದ ಮೂರು ತಿಂಗಳಲ್ಲಿ ನೋಂದಾಯಿಸಿದ ವೆಬ್‌ಸೈಟ್'},
+  age365:{en:'Website is less than a year old',kn:'ವೆಬ್‌ಸೈಟ್ ಒಂದು ವರ್ಷಕ್ಕಿಂತ ಹೊಸದು'},
+  nx:{en:'This web address does not exist',kn:'ಈ ವೆಬ್ ವಿಳಾಸ ಅಸ್ತಿತ್ವದಲ್ಲಿಲ್ಲ'},
+  noserver:{en:'No web server found for this address',kn:'ಈ ವಿಳಾಸಕ್ಕೆ ವೆಬ್ ಸರ್ವರ್ ಕಂಡುಬಂದಿಲ್ಲ'},
+  creds:{en:'Page asks for passwords, OTP or card details',kn:'ಪುಟ ಪಾಸ್‌ವರ್ಡ್, OTP ಅಥವಾ ಕಾರ್ಡ್ ವಿವರ ಕೇಳುತ್ತದೆ'},
+  formx:{en:'Form sends your details to another website',kn:'ಫಾರ್ಮ್ ನಿಮ್ಮ ವಿವರಗಳನ್ನು ಬೇರೆ ವೆಬ್‌ಸೈಟ್‌ಗೆ ಕಳುಹಿಸುತ್ತದೆ'},
+  apk:{en:'Website offers an app file (APK)',kn:'ವೆಬ್‌ಸೈಟ್ ಆ್ಯಪ್ ಫೈಲ್ (APK) ನೀಡುತ್ತದೆ'},
+  file:{en:'Website offers a file download',kn:'ವೆಬ್‌ಸೈಟ್ ಫೈಲ್ ಡೌನ್‌ಲೋಡ್ ನೀಡುತ್ತದೆ'},
+  upi:{en:'Page collects UPI payments',kn:'ಪುಟ UPI ಪಾವತಿ ಸಂಗ್ರಹಿಸುತ್ತದೆ'},
+  brand:{en:'Page pretends to be a known brand',kn:'ಪುಟ ಪ್ರಸಿದ್ಧ ಬ್ರ್ಯಾಂಡ್‌ನಂತೆ ನಟಿಸುತ್ತದೆ'},
+  pagetext:{en:'Scam wording on the page',kn:'ಪುಟದಲ್ಲಿ ವಂಚನೆಯ ಪದಗಳು'},
+  threat:{en:'Listed as dangerous in a threat database',kn:'ಬೆದರಿಕೆ ಡೇಟಾಬೇಸ್‌ನಲ್ಲಿ ಅಪಾಯಕಾರಿ ಎಂದು ಪಟ್ಟಿಯಾಗಿದೆ'},
+  httperr:{en:'Website returned an error page',kn:'ವೆಬ್‌ಸೈಟ್ ದೋಷ ಪುಟ ತೋರಿಸಿತು'},
+  mnx:{en:'The sender’s domain does not exist',kn:'ಕಳುಹಿಸಿದವರ ಡೊಮೇನ್ ಅಸ್ತಿತ್ವದಲ್ಲಿಲ್ಲ'},
+  mnomx:{en:'The sender’s domain cannot receive email',kn:'ಕಳುಹಿಸಿದವರ ಡೊಮೇನ್ ಇಮೇಲ್ ಸ್ವೀಕರಿಸಲಾಗದು'},
+  mnospf:{en:'The sender’s domain has no SPF record',kn:'ಕಳುಹಿಸಿದವರ ಡೊಮೇನ್‌ಗೆ SPF ದಾಖಲೆ ಇಲ್ಲ'},
+  mnodmarc:{en:'The sender’s domain has no DMARC policy',kn:'ಕಳುಹಿಸಿದವರ ಡೊಮೇನ್‌ಗೆ DMARC ನೀತಿ ಇಲ್ಲ'},
+  mweak:{en:'The sender’s DMARC policy does not block fakes',kn:'ಕಳುಹಿಸಿದವರ DMARC ನೀತಿ ನಕಲಿಗಳನ್ನು ತಡೆಯುವುದಿಲ್ಲ'},
+  mok:{en:'The sender’s domain publishes SPF and DMARC',kn:'ಕಳುಹಿಸಿದವರ ಡೊಮೇನ್ SPF ಮತ್ತು DMARC ಹೊಂದಿದೆ'},
+  mnew:{en:'The sender’s domain was registered recently',kn:'ಕಳುಹಿಸಿದವರ ಡೊಮೇನ್ ಇತ್ತೀಚೆಗೆ ನೋಂದಾಯಿಸಲಾಗಿದೆ'},
+  munver:{en:'Could not check the sender’s domain',kn:'ಕಳುಹಿಸಿದವರ ಡೊಮೇನ್ ಪರಿಶೀಲಿಸಲಾಗಲಿಲ್ಲ'},
+  rpath:{en:'Bounce address belongs to another domain',kn:'ಬೌನ್ಸ್ ವಿಳಾಸ ಬೇರೆ ಡೊಮೇನ್‌ಗೆ ಸೇರಿದೆ'},
+};
+const DM = {
+  bet:{en:'Do not deposit money or install this app. If you already paid, call 1930 and report it at cybercrime.gov.in.',kn:'ಹಣ ಠೇವಣಿ ಮಾಡಬೇಡಿ, ಈ ಆ್ಯಪ್ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಬೇಡಿ. ಈಗಾಗಲೇ ಹಣ ಕೊಟ್ಟಿದ್ದರೆ 1930 ಗೆ ಕರೆ ಮಾಡಿ, cybercrime.gov.in ನಲ್ಲಿ ದೂರು ನೀಡಿ.'},
+  apk:{en:'Do not install app files from websites. Get apps only from the Play Store.',kn:'ವೆಬ್‌ಸೈಟ್‌ಗಳಿಂದ ಆ್ಯಪ್ ಫೈಲ್ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಬೇಡಿ. ಪ್ಲೇ ಸ್ಟೋರ್‌ನಿಂದ ಮಾತ್ರ ಆ್ಯಪ್ ಪಡೆಯಿರಿ.'},
+  creds:{en:'Do not type passwords, OTPs, card numbers or Aadhaar on this site.',kn:'ಈ ಸೈಟ್‌ನಲ್ಲಿ ಪಾಸ್‌ವರ್ಡ್, OTP, ಕಾರ್ಡ್ ಸಂಖ್ಯೆ ಅಥವಾ ಆಧಾರ್ ಟೈಪ್ ಮಾಡಬೇಡಿ.'},
+  unver:{en:'Open it only if you trust who sent it. Never type a password, OTP or card number on a site you reached from a link.',kn:'ಕಳುಹಿಸಿದವರನ್ನು ನಂಬಿದರೆ ಮಾತ್ರ ತೆರೆಯಿರಿ. ಲಿಂಕ್ ಮೂಲಕ ತಲುಪಿದ ಸೈಟ್‌ನಲ್ಲಿ ಪಾಸ್‌ವರ್ಡ್, OTP ಅಥವಾ ಕಾರ್ಡ್ ಸಂಖ್ಯೆ ಟೈಪ್ ಮಾಡಬೇಡಿ.'},
+  mail:{en:'Do not reply or click. Contact the organisation through its official website or app.',kn:'ಉತ್ತರಿಸಬೇಡಿ, ಕ್ಲಿಕ್ ಮಾಡಬೇಡಿ. ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್ ಅಥವಾ ಆ್ಯಪ್ ಮೂಲಕ ಸಂಸ್ಥೆಯನ್ನು ಸಂಪರ್ಕಿಸಿ.'},
+};
 const isTrusted = host => TRUSTED_SUFFIX.some(s => host===s || host.endsWith('.'+s));
 function analyzeUrl(input){
   const raw = input.trim();
@@ -1206,6 +1273,7 @@ function analyzeUrl(input){
     if(!official && sub && /(^|\.)[a-z0-9-]{2,}\.(com|co\.in|in|net|org|bank\.in|gov\.in)\.?$/i.test(sub)) add('high',.35,{en:'Fake address placed in front',kn:'ಮುಂದೆ ಇಟ್ಟ ನಕಲಿ ವಿಳಾಸ'},{en:`<code>${esc(sub)}</code> is only the front part of the address. The site really belongs to <code>${esc(reg)}</code>.`,kn:`<code>${esc(sub)}</code> ವಿಳಾಸದ ಮುಂಭಾಗ ಮಾತ್ರ. ಈ ಸೈಟ್ ನಿಜವಾಗಿ <code>${esc(reg)}</code> ಗೆ ಸೇರಿದೆ.`});
     const last = labels[labels.length-1];
     if(RISKY_TLDS.has(last)) add('mid',.22,{en:`High-abuse ending .${last}`,kn:`ಹೆಚ್ಚು ದುರ್ಬಳಕೆಯ ಅಂತ್ಯ .${last}`},{en:'Cheap endings like this are used disproportionately for throwaway scam sites.',kn:'ಈ ಅಂತ್ಯದ ಡೊಮೇನ್‌ಗಳು ಅಗ್ಗ ಮತ್ತು ವಂಚನೆಗೆ ಹೆಚ್ಚು ಬಳಕೆಯಾಗುತ್ತವೆ.'});
+    const betHost = bettingHost(host); if(betHost) flags.push({id:'betting',sev:'high',w:.45,label:DL.betting,why:BET_WHY([betHost])});
     if(SHORTENERS.has(reg)) add('mid',.3,{en:'Shortened link',kn:'ಸಂಕ್ಷಿಪ್ತ ಲಿಂಕ್'},{en:'The real destination is hidden. Scammers use shorteners to slip past filters.',kn:'ನಿಜವಾದ ತಾಣ ಮರೆಯಾಗಿದೆ. ಫಿಲ್ಟರ್ ತಪ್ಪಿಸಲು ವಂಚಕರು ಬಳಸುತ್ತಾರೆ.'});
     if(sub.split('.').filter(Boolean).length>=3) add('mid',.15,{en:'Long chain of subdomains',kn:'ಉದ್ದದ ಉಪಡೊಮೇನ್ ಸರಪಳಿ'},{en:'Pushes the real domain off the edge of a phone screen.',kn:'ಫೋನ್ ಪರದೆಯಲ್ಲಿ ನಿಜವಾದ ಡೊಮೇನ್ ಕಾಣದಂತೆ ಮಾಡುತ್ತದೆ.'});
     if((host.match(/-/g)||[]).length>=2) add('low',.1,{en:'Several hyphens in the domain',kn:'ಡೊಮೇನ್‌ನಲ್ಲಿ ಹಲವು ಹೈಫನ್‌ಗಳು'},{en:'Names like secure-login-update are cheap and common in phishing kits.',kn:'secure-login-update ಮಾದರಿಯ ಹೆಸರುಗಳು ಫಿಶಿಂಗ್ ಕಿಟ್‌ಗಳಲ್ಲಿ ಸಾಮಾನ್ಯ.'});
@@ -1458,6 +1526,8 @@ function analyzeEmail(raw){
     if(FREEMAIL.has(fromDom) && (claimedKey || /bank|support|team|security|kyc|officer|police|department/i.test(fromName))) add('high',.4,{en:'Free email account posing as an organisation',kn:'ಸಂಸ್ಥೆಯ ಹೆಸರಿನಲ್ಲಿ ಉಚಿತ ಇಮೇಲ್'},{en:`"${esc(fromName)}" writes from a personal ${esc(fromDom)} address. Banks and government offices use their own domain.`,kn:`"${esc(fromName)}" ವೈಯಕ್ತಿಕ ${esc(fromDom)} ವಿಳಾಸದಿಂದ ಬರೆಯುತ್ತಿದೆ. ಬ್ಯಾಂಕ್‌ಗಳು ಸ್ವಂತ ಡೊಮೇನ್ ಬಳಸುತ್ತವೆ.`});
     else if(claimedKey && !fromDom.includes(claimedKey) && !fr.known) add('high',.4,{en:`Name says "${esc(fromName)}", address is ${esc(fromDom)}`,kn:`ಹೆಸರು "${esc(fromName)}", ವಿಳಾಸ ${esc(fromDom)}`},{en:'The display name is free text anyone can set. Only the domain after @ shows the real sender.',kn:'ಪ್ರದರ್ಶನ ಹೆಸರನ್ನು ಯಾರೂ ಹಾಕಬಹುದು. @ ನಂತರದ ಡೊಮೇನ್ ಮಾತ್ರ ನಿಜವಾದ ಕಳುಹಿಸುವವರನ್ನು ತೋರಿಸುತ್ತದೆ.'});
     const rt = addrOf(headers['reply-to']); const rtDom = rt.split('@')[1];
+    const rpDom = addrOf(headers['return-path']).split('@')[1];
+    if(rpDom && regOf(rpDom).reg !== regOf(fromDom).reg) add('mid',.2,DL.rpath,{en:`Bounced mail goes to <code>${esc(rpDom)}</code>, not <code>${esc(fromDom)}</code>. Bulk scam mailers often send through unrelated domains.`,kn:`ಹಿಂತಿರುಗುವ ಮೇಲ್ <code>${esc(rpDom)}</code> ಗೆ ಹೋಗುತ್ತದೆ, <code>${esc(fromDom)}</code> ಗೆ ಅಲ್ಲ. ವಂಚನೆಯ ಮೇಲ್‌ಗಳು ಸಂಬಂಧವಿಲ್ಲದ ಡೊಮೇನ್‌ಗಳ ಮೂಲಕ ಬರುತ್ತವೆ.`});
     if(rtDom && regOf(rtDom).reg !== regOf(fromDom).reg) add('mid',.25,{en:`Replies go to a different domain (${esc(rtDom)})`,kn:`ಉತ್ತರ ಬೇರೆ ಡೊಮೇನ್‌ಗೆ (${esc(rtDom)})`},{en:'If you hit Reply, your answer goes to someone other than the apparent sender.',kn:'ನೀವು Reply ಒತ್ತಿದರೆ ಉತ್ತರ ಬೇರೆಯವರಿಗೆ ಹೋಗುತ್ತದೆ.'});
   }
   const auth=(headers['authentication-results']||'').toLowerCase();
@@ -1466,7 +1536,7 @@ function analyzeEmail(raw){
   else if(/spf=pass/.test(auth) && /dkim=pass/.test(auth)) add('safe',0,{en:'SPF and DKIM passed',kn:'SPF ಮತ್ತು DKIM ಯಶಸ್ವಿ'},{en:'The email really came from the sending domain. Check that domain is the one you expect.',kn:'ಇಮೇಲ್ ನಿಜವಾಗಿಯೂ ಆ ಡೊಮೇನ್‌ನಿಂದ ಬಂದಿದೆ. ಅದು ನೀವು ನಿರೀಕ್ಷಿಸಿದ್ದೇ ಎಂದು ನೋಡಿ.'});
   if(/\b[\w-]+\.(html?|exe|scr|apk|js|vbs|iso|zip|rar)\b/i.test(body)) add('high',.35,{en:'Risky attachment type',kn:'ಅಪಾಯಕಾರಿ ಲಗತ್ತು'},{en:'HTML, EXE, APK and zipped files are how phishing pages and malware arrive by email.',kn:'HTML, EXE, APK, ZIP ಫೈಲ್‌ಗಳ ಮೂಲಕ ಫಿಶಿಂಗ್ ಪುಟ ಮತ್ತು ಮಾಲ್‌ವೇರ್ ಬರುತ್ತವೆ.'});
   const score = combine([base.score/100, ...extra.map(f=>f.w)]);
-  return {...base, score, flags:[...extra, ...base.flags], textForML: body || raw, headerSummary: fromAddr ? `From: ${fromName} <${fromAddr}>` : '', body: body||raw};
+  return {...base, score, flags:[...extra, ...base.flags], textForML: body || raw, headerSummary: fromAddr ? `From: ${fromName} <${fromAddr}>` : '', body: body||raw, sender:{from:fromAddr, name:fromName, domain:fromDom, replyTo:addrOf(headers['reply-to']), returnPath:addrOf(headers['return-path'])}};
 }
 function analyzeWebsite(url, content){
   const u = url.trim() ? analyzeUrl(url) : null;
@@ -1489,6 +1559,179 @@ function analyzeWebsite(url, content){
   const flags=[...extra, ...(u?u.flags:[]), ...(c?c.flags:[])];
   const moves=[...(c?c.moves:[])]; if(score>=30) moves.unshift({en:'Do not enter any details on this site. Reach the organisation through its official app.',kn:'ಈ ಸೈಟ್‌ನಲ್ಲಿ ಯಾವುದೇ ವಿವರ ನಮೂದಿಸಬೇಡಿ. ಅಧಿಕೃತ ಆ್ಯಪ್ ಮೂಲಕ ಸಂಪರ್ಕಿಸಿ.'});
   return {score, flags, moves, url:u, textForML: plain};
+}
+
+
+/* ======================= Live inspection: redirects, page content, domain age, DNS ======================= */
+/* Your deployed inspector (worker/README.md), e.g. 'https://echchara-inspector.<you>.workers.dev'.
+   Empty: the browser still checks DNS and domain age, but cannot open other websites (CORS),
+   so unknown sites are shown as "Unverified" rather than "Looks safe". */
+const INSPECTOR_API_URL = '';
+const liveCfg = () => ({inspector:INSPECTOR_API_URL, doh:'https://dns.google/resolve', rdap:'https://rdap.org/domain/', ...(store.get('ec-live-cfg',{})||{})});
+async function getJSON(url, ms){
+  const c=new AbortController(), tm=setTimeout(()=>c.abort(), ms);
+  try{ const r=await fetch(url,{signal:c.signal}); if(r.status===404) return null; if(!r.ok) throw new Error('http_'+r.status); return await r.json(); }
+  finally{ clearTimeout(tm); }
+}
+const RRT={A:1,AAAA:28,MX:15,TXT:16};
+async function dohQ(name, type){
+  const j=await getJSON(`${liveCfg().doh}?name=${encodeURIComponent(name)}&type=${type}`, 6000);
+  if(!j || (j.Status!==0 && j.Status!==3)) throw new Error('doh');
+  return {nx:j.Status===3, data:(j.Answer||[]).filter(a=>a.type===RRT[type]).map(a=>String(a.data).replace(/"\s*"/g,'').replace(/^"|"$/g,''))};
+}
+async function dnsCheck(domain){
+  const [a,aaaa,mx,txt,dm]=await Promise.all([dohQ(domain,'A'),dohQ(domain,'AAAA'),dohQ(domain,'MX'),dohQ(domain,'TXT'),dohQ('_dmarc.'+domain,'TXT')]);
+  return {nx:a.nx&&aaaa.nx&&mx.nx, a:a.data, aaaa:aaaa.data, mx:mx.data.map(x=>x.split(' ').pop().replace(/\.$/,'')),
+    spf:txt.data.find(x=>/^v=spf1/i.test(x))||null, dmarc:dm.data.find(x=>/^v=dmarc1/i.test(x))||null};
+}
+async function rdapCheck(domain){
+  const j=await getJSON(liveCfg().rdap+encodeURIComponent(domain), 7000); if(!j) return null;
+  const ev=(j.events||[]).find(e=>e.eventAction==='registration'), reg=(j.entities||[]).find(e=>(e.roles||[]).includes('registrar'));
+  const fn=reg && reg.vcardArray && (reg.vcardArray[1]||[]).find(v=>v[0]==='fn');
+  const age=ev ? Math.floor((Date.now()-Date.parse(ev.eventDate))/86400000) : null;
+  return {created:ev?ev.eventDate:null, ageDays:Number.isFinite(age)?age:null, registrar:fn?fn[3]:null};
+}
+async function domainCheck(domain){
+  const [d,r]=await Promise.allSettled([dnsCheck(domain), rdapCheck(domain)]);
+  return {dns:d.status==='fulfilled'?d.value:null, rdap:r.status==='fulfilled'?r.value:null};
+}
+async function inspectLive(input){
+  const url=/^[a-z][a-z0-9+.-]*:\/\//i.test(input)?input:'https://'+input;
+  let host; try{ host=new URL(url).hostname; }catch(e){ return {ok:false, input:url, error:'bad_url'}; }
+  const c=liveCfg(); let why=c.inspector?'inspector_unreachable':'no_inspector';
+  if(typeof navigator!=='undefined' && navigator.onLine===false) why='offline';
+  else if(c.inspector){ try{ const j=await getJSON(c.inspector+(c.inspector.includes('?')?'&':'?')+'url='+encodeURIComponent(url), 20000); if(j && j.ok) return j; }catch(e){} }
+  const out={ok:true, source:'browser', input:url, finalUrl:url, chain:[], page:null, fetchError:why, dns:null, rdap:null, threat:[]};
+  const r=regOf(host); if(r.isIP || why==='offline') return out;
+  Object.assign(out, await domainCheck(r.reg));
+  return out;
+}
+/* results are cached for 10 minutes; a finished check re-runs the scan that asked for it */
+const LIVE_CACHE=new Map(); let LIVE_SKIP=false, liveWanted=new Set(), livePendingFns=new Map(), liveTimer=null;
+function liveStart(key, fn){
+  const t={status:'loading', at:Date.now(), data:null}; LIVE_CACHE.set(key,t);
+  fn().then(d=>{ t.data=d; }, e=>{ t.data={ok:false, error:String(e&&e.message||e)}; }).finally(()=>{ t.status='done'; t.at=Date.now(); if(liveWanted.has(key)) runScan(false); });
+  return t;
+}
+function needLive(key, fn, now){
+  liveWanted.add(key);
+  if(LIVE_SKIP) return {status:'done', data:{ok:false, error:'skipped'}};
+  const t=LIVE_CACHE.get(key); if(t && (t.status==='loading' || Date.now()-t.at<600000)) return t;
+  if(now) return liveStart(key, fn);
+  livePendingFns.set(key, fn); clearTimeout(liveTimer);
+  liveTimer=setTimeout(()=>{ for(const [k,f] of livePendingFns) if(liveWanted.has(k) && !LIVE_CACHE.has(k)) liveStart(k,f); livePendingFns.clear(); runScan(false); }, 700);  // wait until typing pauses
+  return {status:'waiting'};
+}
+const REASONS = {
+  no_inspector:{en:'the live inspector is not set up, so only the domain checks ran',kn:'ಲೈವ್ ಪರಿಶೀಲಕ ಹೊಂದಿಸಿಲ್ಲ, ಡೊಮೇನ್ ಪರಿಶೀಲನೆ ಮಾತ್ರ ನಡೆದಿದೆ'},
+  inspector_unreachable:{en:'the live inspector could not be reached',kn:'ಲೈವ್ ಪರಿಶೀಲಕವನ್ನು ತಲುಪಲಾಗಲಿಲ್ಲ'},
+  offline:{en:'you are offline',kn:'ನೀವು ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿದ್ದೀರಿ'},
+  timeout:{en:'the website took too long to answer',kn:'ವೆಬ್‌ಸೈಟ್ ಉತ್ತರಿಸಲು ತುಂಬಾ ಸಮಯ ತೆಗೆದುಕೊಂಡಿತು'},
+  dns_nxdomain:{en:'the address does not exist',kn:'ವಿಳಾಸ ಅಸ್ತಿತ್ವದಲ್ಲಿಲ್ಲ'},
+  blocked_private_ip:{en:'the address points into a private network',kn:'ವಿಳಾಸ ಖಾಸಗಿ ನೆಟ್‌ವರ್ಕ್‌ಗೆ ಸೂಚಿಸುತ್ತದೆ'},
+  too_many_redirects:{en:'it redirects too many times',kn:'ಅದು ತುಂಬಾ ಬಾರಿ ಮರುನಿರ್ದೇಶಿಸುತ್ತದೆ'},
+  skipped:{en:'live checks were skipped',kn:'ಲೈವ್ ಪರಿಶೀಲನೆ ಬಿಟ್ಟುಬಿಡಲಾಗಿದೆ'},
+};
+const reasonOf = rep => REASONS[rep && (rep.fetchError || rep.error)] || {en:'the website could not be reached',kn:'ವೆಬ್‌ಸೈಟ್ ತಲುಪಲಾಗಲಿಲ್ಲ'};
+const SENS_NAMES = {password:{en:'password',kn:'ಪಾಸ್‌ವರ್ಡ್'},otp:{en:'OTP',kn:'OTP'},card:{en:'card number / CVV',kn:'ಕಾರ್ಡ್ ಸಂಖ್ಯೆ / CVV'},pan:{en:'PAN',kn:'PAN'},aadhaar:{en:'Aadhaar',kn:'ಆಧಾರ್'},upi:{en:'UPI ID',kn:'UPI ID'},pin:{en:'PIN',kn:'PIN'}};
+/* turns a live report into findings. u = analyzeUrl() of the address the user gave */
+function deepAnalyze(rep, u){
+  const flags=[], moves=[], cats=[]; let floor=0, ml=null;
+  const add=(id,sev,w,label,why)=>flags.push({id,sev,w,label,why});
+  const cat=(en,kn,sev)=>cats.push({label:{en,kn},sev});
+  const page=rep && rep.ok && rep.page;
+  const final=rep && rep.ok && rep.finalUrl || (u && u.host ? 'https://'+u.host : '');
+  let fHost=''; try{ fHost=new URL(final).hostname; }catch(e){}
+  const fUrl = fHost ? analyzeUrl(final) : u;
+  const fReg = fUrl && !fUrl.error ? fUrl.reg : (u?u.reg:'');
+  const known = !!(fUrl && !fUrl.error && fUrl.known);
+  const unverified = !page && !known && !(u && u.known);
+  if(unverified){ add('unver','mid',.1,DL.unver,{en:`Echchara could not open this website to see what is on it (${reasonOf(rep).en}). A site that was not checked is not proof of safety.`,kn:`ಈ ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲಿ ಏನಿದೆ ಎಂದು ನೋಡಲು ಎಚ್ಚರಕ್ಕೆ ಸಾಧ್ಯವಾಗಲಿಲ್ಲ (${reasonOf(rep).kn}). ಪರಿಶೀಲಿಸದ ಸೈಟ್ ಸುರಕ್ಷಿತ ಎಂಬುದಕ್ಕೆ ಪುರಾವೆಯಲ್ಲ.`}); moves.push(DM.unver); }
+  if(!rep || !rep.ok) return {flags, moves, cats, floor, ml, unverified, final, fReg};
+  const chain=rep.chain||[];
+  if(chain.length>1 && u && fReg && fReg!==u.reg){
+    add('redir','mid',.25,DL.redir,{en:`This link passes through ${chain.length-1} redirect${chain.length>2?'s':''} and ends on <code>${esc(fReg)}</code>, not <code>${esc(u.reg)}</code>. Short links and redirects hide where you really end up.`,kn:`ಈ ಲಿಂಕ್ ${chain.length-1} ಮರುನಿರ್ದೇಶನಗಳ ಮೂಲಕ <code>${esc(fReg)}</code> ತಲುಪುತ್ತದೆ, <code>${esc(u.reg)}</code> ಅಲ್ಲ. ಸಂಕ್ಷಿಪ್ತ ಲಿಂಕ್‌ಗಳು ನಿಜವಾದ ತಾಣವನ್ನು ಮರೆಮಾಡುತ್ತವೆ.`});
+    cat('Redirect','ಮರುನಿರ್ದೇಶನ','warn');
+    if(fUrl && !fUrl.error) fUrl.flags.filter(f=>f.sev==='high'||f.sev==='mid').forEach(f=>flags.push({...f, why:{en:`Final site <code>${esc(fReg)}</code>: ${f.why.en}`,kn:`ಅಂತಿಮ ಸೈಟ್ <code>${esc(fReg)}</code>: ${f.why.kn||f.why.en}`}}));
+  }
+  const age = rep.rdap && rep.rdap.ageDays;
+  if(age!=null && !known){
+    const when={en:`<code>${esc(fReg)}</code> was registered ${age} day${age===1?'':'s'} ago${rep.rdap.created?` (${esc(rep.rdap.created.slice(0,10))})`:''}. Scam and betting sites are set up quickly and thrown away within weeks.`,kn:`<code>${esc(fReg)}</code> ${age} ದಿನಗಳ ಹಿಂದೆ ನೋಂದಾಯಿಸಲಾಗಿದೆ. ವಂಚನೆ ಮತ್ತು ಬೆಟ್ಟಿಂಗ್ ಸೈಟ್‌ಗಳು ಕೆಲವೇ ವಾರಗಳಲ್ಲಿ ಬಂದು ಹೋಗುತ್ತವೆ.`};
+    if(age<30) add('newdom','high',.4,DL.age30,when); else if(age<90) add('newdom','mid',.3,DL.age90,when); else if(age<365) add(null,'low',.08,DL.age365,when);
+    if(age<90) cat('New domain','ಹೊಸ ಡೊಮೇನ್','danger');
+  }
+  if(rep.dns && !known){
+    if(rep.dns.nx) add('nx','high',.45,DL.nx,{en:'No DNS records exist for this domain. The link is broken or the site was already taken down.',kn:'ಈ ಡೊಮೇನ್‌ಗೆ DNS ದಾಖಲೆಗಳಿಲ್ಲ. ಲಿಂಕ್ ಮುರಿದಿದೆ ಅಥವಾ ಸೈಟ್ ತೆಗೆದುಹಾಕಲಾಗಿದೆ.'});
+    else if(!rep.dns.a.length && !rep.dns.aaaa.length && !page) add('noserver','mid',.2,DL.noserver,{en:'The domain exists but points to no web server.',kn:'ಡೊಮೇನ್ ಇದೆ, ಆದರೆ ಯಾವುದೇ ವೆಬ್ ಸರ್ವರ್‌ಗೆ ಸೂಚಿಸುವುದಿಲ್ಲ.'});
+  }
+  const threats=(rep.threat||[]).filter(t=>!t.error);
+  if(threats.length){ add('threat','high',.9,DL.threat,{en:`${esc(threats.map(t=>t.source+': '+t.type).join('; '))}.`,kn:`${esc(threats.map(t=>t.source+': '+t.type).join('; '))}.`}); floor=Math.max(floor,75); cat('Threat list','ಬೆದರಿಕೆ ಪಟ್ಟಿ','danger'); }
+  const hosts=[u&&u.host, fHost].filter(Boolean);
+  if(page){
+    const sens=[...new Set([...(page.sensitiveInputs||[]), ...(page.forms||[]).flatMap(f=>f.sensitive||[])])];
+    if(sens.length && !known){ add('creds','high',.4,DL.creds,{en:`The page has boxes for: ${sens.map(k=>SENS_NAMES[k].en).join(', ')}. Only type these on a site you opened yourself.`,kn:`ಪುಟದಲ್ಲಿ ಈ ವಿವರಗಳ ಬಾಕ್ಸ್‌ಗಳಿವೆ: ${sens.map(k=>SENS_NAMES[k].kn).join(', ')}. ನೀವೇ ತೆರೆದ ಸೈಟ್‌ನಲ್ಲಿ ಮಾತ್ರ ಟೈಪ್ ಮಾಡಿ.`}); moves.push(DM.creds); cat('Credential / OTP form','ಪಾಸ್‌ವರ್ಡ್ / OTP ಫಾರ್ಮ್','danger'); }
+    const fx=(page.forms||[]).find(f=>f.actionDomain && f.actionDomain!==fReg && (f.sensitive||[]).length);
+    if(fx) add('formx','high',.4,DL.formx,{en:`What you type is sent to <code>${esc(fx.actionDomain)}</code>, a different site from <code>${esc(fReg)}</code>.`,kn:`ನೀವು ಟೈಪ್ ಮಾಡಿದ್ದು <code>${esc(fx.actionDomain)}</code> ಗೆ ಹೋಗುತ್ತದೆ, <code>${esc(fReg)}</code> ಗೆ ಅಲ್ಲ.`});
+    const apks=(page.downloads||[]).filter(x=>/\.(apk|xapk|apks)(\?|#|$)/i.test(x)), files=(page.downloads||[]).filter(x=>!apks.includes(x));
+    if(apks.length){ add('apk','high',.5,DL.apk,{en:`The page links to <code>${esc(apks[0].split('/').pop().split('?')[0])}</code>. Apps installed from websites can read your SMS and OTPs.`,kn:`ಪುಟ <code>${esc(apks[0].split('/').pop().split('?')[0])}</code> ಫೈಲ್‌ಗೆ ಲಿಂಕ್ ನೀಡುತ್ತದೆ. ವೆಬ್‌ಸೈಟ್‌ನಿಂದ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿದ ಆ್ಯಪ್ ನಿಮ್ಮ SMS ಮತ್ತು OTP ಓದಬಹುದು.`}); moves.push(DM.apk); cat('APK download','APK ಡೌನ್‌ಲೋಡ್','danger'); }
+    else if(files.length && !known) add(null,'mid',.2,DL.file,{en:`The page offers <code>${esc(files[0].split('/').pop().split('?')[0])}</code>.`,kn:`ಪುಟ <code>${esc(files[0].split('/').pop().split('?')[0])}</code> ಫೈಲ್ ನೀಡುತ್ತದೆ.`});
+    if((page.payLinks||[]).length && !known){ add('upilink','mid',.25,DL.upi,{en:'The page opens your UPI app to pay. Check who you are paying before entering your PIN.',kn:'ಪುಟ ಪಾವತಿಗಾಗಿ ನಿಮ್ಮ UPI ಆ್ಯಪ್ ತೆರೆಯುತ್ತದೆ. PIN ಹಾಕುವ ಮೊದಲು ಯಾರಿಗೆ ಪಾವತಿ ಎಂದು ನೋಡಿ.'}); cat('Payment link','ಪಾವತಿ ಲಿಂಕ್','warn'); }
+    const ptxt=[page.title, page.description, page.text].filter(Boolean).join('. ');
+    const head=(page.title+' '+page.description).toLowerCase();
+    const claimed=Object.keys(BRAND_NAMES).find(n=>new RegExp('\\b'+n+'\\b').test(head) || (sens.length && new RegExp('\\b'+n+'\\b').test(ptxt.toLowerCase().slice(0,2000))));
+    if(claimed && !known && fReg && !fReg.includes(BRAND_NAMES[claimed])){ add('brand','high',.45,DL.brand,{en:`The page uses the name “${esc(claimed.replace(/\b\w/g,x=>x.toUpperCase()))}” but is hosted on <code>${esc(fReg)}</code>, which that organisation does not own.`,kn:`ಪುಟ “${esc(claimed)}” ಹೆಸರು ಬಳಸುತ್ತದೆ, ಆದರೆ ಅದು <code>${esc(fReg)}</code> ನಲ್ಲಿದೆ, ಅದು ಆ ಸಂಸ್ಥೆಯದ್ದಲ್ಲ.`}); cat('Brand claim mismatch','ಬ್ರ್ಯಾಂಡ್ ಹೆಸರಿನ ದುರುಪಯೋಗ','danger'); }
+    if(ptxt.length>20){
+      const a=analyzeText(ptxt); const bad=a.flags.filter(f=>f.sev==='high'||f.sev==='mid');
+      if(bad.length && !known) add('pagetext',bad.some(f=>f.sev==='high')?'high':'mid',Math.min(.45,a.score/100*.7),DL.pagetext,{en:`The page itself says things scammers say: ${bad.slice(0,3).map(f=>f.label.en).join('; ')}.`,kn:`ಪುಟದಲ್ಲೇ ವಂಚಕರ ಮಾತುಗಳಿವೆ: ${bad.slice(0,3).map(f=>f.label.kn||f.label.en).join('; ')}.`});
+      if(typeof predictNB==='function') ml=predictNB(NB, ptxt);
+    }
+    if(rep.status>=400) add(null,'low',.05,DL.httperr,{en:`The server answered with status ${rep.status}.`,kn:`ಸರ್ವರ್ ಸ್ಥಿತಿ ${rep.status} ಎಂದು ಉತ್ತರಿಸಿತು.`});
+    const bet=bettingCheck({hosts, text:[final, ptxt].join(' '), downloads:page.downloads||[], payLinks:page.payLinks||[]});
+    if(bet.is){ flags.push({id:'betting',sev:'high',w:bet.strong?.6:.45,label:DL.betting,why:BET_WHY(bet.terms)}); floor=Math.max(floor, bet.strong?70:45); moves.unshift(DM.bet); cat('Betting / gambling','ಬೆಟ್ಟಿಂಗ್ / ಜೂಜು','danger'); }
+  } else {
+    const bh=hosts.map(bettingHost).find(Boolean);
+    if(bh){ floor=Math.max(floor,45); moves.unshift(DM.bet); cat('Betting / gambling','ಬೆಟ್ಟಿಂಗ್ / ಜೂಜು','danger'); }
+  }
+  return {flags, moves, cats, floor, ml, unverified, final, fReg};
+}
+const uniqFlags = fl => { const seen=new Set(); return fl.filter(f=>{ const k=f.label.en+'|'+(f.id||''); if(seen.has(k)) return false; seen.add(k); return true; }); };
+/* merges a base result with live findings for one or more inspected links */
+function withLive(base, items, extra={}){
+  const deep=items.map(it=>it.d);
+  const flags=uniqFlags([...(extra.flags||[]), ...deep.flatMap(d=>d.flags), ...(base.flags||[])]);
+  let moves=[...new Map([...deep.flatMap(d=>d.moves), ...(extra.moves||[]), ...(base.moves||[])].map(m=>[m.en,m])).values()];
+  if(moves.includes(DM.creds)) moves=moves.filter(m=>m.en!=='Do not enter passwords or card details on this site.');  // older, vaguer duplicate
+  const score=combine([(base.score||0)/100, ...deep.flatMap(d=>d.flags.map(f=>f.w)), ...(extra.flags||[]).map(f=>f.w)]);
+  const ml = deep.map(d=>d.ml).find(x=>x!=null) ?? base.ml ?? null;
+  return {...base, score, flags, moves, ml, floor:Math.max(0, ...deep.map(d=>d.floor), extra.floor||0), unverified: deep.some(d=>d.unverified) || !!extra.unverified, live:items, ...(extra.mail?{mail:extra.mail}:{})};
+}
+/* starts (or reads) live checks for these links; returns null while any is still running */
+function liveItems(urls, ask){
+  const items=[];
+  for(const url of urls){
+    const st=needLive('url:'+url, ()=>inspectLive(url), ask);
+    if(st.status!=='done') return null;
+    const u=analyzeUrl(url); items.push({url, rep:st.data, u, d:deepAnalyze(st.data, u.error?null:u)});
+  }
+  return items;
+}
+function mailLive(sender, ask){
+  const dom=sender && sender.domain; if(!dom) return {flags:[], unverified:false, mail:null};
+  const reg=regOf(dom).reg, st=needLive('dns:'+reg, ()=>domainCheck(reg), ask);
+  if(st.status!=='done') return null;
+  const {dns, rdap}=st.data||{}, flags=[]; const add=(id,sev,w,label,why)=>flags.push({id,sev,w,label,why});
+  const mail={...sender, reg, dns, rdap};
+  if(!dns){ add('munver','mid',.1,DL.munver,{en:`Echchara could not look up <code>${esc(reg)}</code> (${reasonOf(st.data).en}).`,kn:`<code>${esc(reg)}</code> ಪರಿಶೀಲಿಸಲಾಗಲಿಲ್ಲ (${reasonOf(st.data).kn}).`}); return {flags, unverified:true, mail}; }
+  if(dns.nx) add('mnx','high',.5,DL.mnx,{en:`<code>${esc(reg)}</code> has no DNS records, so nobody can legitimately send mail from it.`,kn:`<code>${esc(reg)}</code> ಗೆ DNS ದಾಖಲೆಗಳಿಲ್ಲ, ಹಾಗಾಗಿ ಅದರಿಂದ ನಿಜವಾದ ಮೇಲ್ ಬರಲು ಸಾಧ್ಯವಿಲ್ಲ.`});
+  else {
+    if(!dns.mx.length) add('mnomx','high',.35,DL.mnomx,{en:`<code>${esc(reg)}</code> has no MX record. Real organisations can receive replies; throwaway scam domains often cannot.`,kn:`<code>${esc(reg)}</code> ಗೆ MX ದಾಖಲೆ ಇಲ್ಲ. ನಿಜವಾದ ಸಂಸ್ಥೆಗಳು ಉತ್ತರ ಸ್ವೀಕರಿಸುತ್ತವೆ.`});
+    if(!dns.spf) add('mnospf','mid',.2,DL.mnospf,{en:'Without SPF, anyone can send email that claims to come from this domain.',kn:'SPF ಇಲ್ಲದಿದ್ದರೆ ಯಾರಾದರೂ ಈ ಡೊಮೇನ್ ಹೆಸರಿನಲ್ಲಿ ಇಮೇಲ್ ಕಳುಹಿಸಬಹುದು.'});
+    if(!dns.dmarc) add('mnodmarc','mid',.15,DL.mnodmarc,{en:'Banks and government offices publish DMARC so fake copies of their email get rejected.',kn:'ಬ್ಯಾಂಕ್ ಮತ್ತು ಸರ್ಕಾರಿ ಕಚೇರಿಗಳು ನಕಲಿ ಇಮೇಲ್ ತಡೆಯಲು DMARC ಪ್ರಕಟಿಸುತ್ತವೆ.'});
+    else if(/p=none/i.test(dns.dmarc)) add(null,'low',.05,DL.mweak,{en:'DMARC is set to p=none, which only monitors and does not reject fakes.',kn:'DMARC p=none ಆಗಿದೆ, ಅದು ನಕಲಿಗಳನ್ನು ತಿರಸ್ಕರಿಸುವುದಿಲ್ಲ.'});
+    if(dns.spf && dns.dmarc && dns.mx.length) add(null,'safe',0,DL.mok,{en:`<code>${esc(reg)}</code> is set up for real email. Check the domain itself is the organisation you expect.`,kn:`<code>${esc(reg)}</code> ನಿಜವಾದ ಇಮೇಲ್‌ಗೆ ಸಿದ್ಧವಾಗಿದೆ. ಡೊಮೇನ್ ನೀವು ನಿರೀಕ್ಷಿಸುವ ಸಂಸ್ಥೆಯದ್ದೇ ಎಂದು ನೋಡಿ.`});
+  }
+  if(rdap && rdap.ageDays!=null && rdap.ageDays<90 && !FREEMAIL.has(reg)) add('mnew','high',.35,DL.mnew,{en:`<code>${esc(reg)}</code> was registered ${rdap.ageDays} days ago.`,kn:`<code>${esc(reg)}</code> ${rdap.ageDays} ದಿನಗಳ ಹಿಂದೆ ನೋಂದಾಯಿಸಲಾಗಿದೆ.`});
+  return {flags, unverified:false, mail};
 }
 
 /* ======================= Dataset + Naive Bayes ======================= */
@@ -1805,11 +2048,13 @@ $('tabs').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!
 function currentKey(){ return mode+'|'+(mode==='web'?inputs.web+'\n'+inputs.webc: mode==='shot'?(shotFile?shotFile.name+shotFile.size+shotFile.lastModified:''): mode==='qr'?(qrFile?qrFile.name+qrFile.size+qrFile.lastModified:''): mode==='journey'?[inputs.j1,inputs.j2,inputs.j3,inputs.j4].join('|'): inputs[mode]); }
 function runScan(ask){
   $('marked').innerHTML=''; $('markedH').hidden=true;
-  let res=null;
+  let res=null; liveWanted=new Set(); const now=ask!==false;
   if(mode==='msg' && inputs.msg.trim()){ const a=analyzeText(inputs.msg); res={...a, ml:predictNB(NB,inputs.msg), text:inputs.msg}; $('marked').innerHTML=highlight(inputs.msg,a.ranges); }
-  if(mode==='email' && inputs.email.trim()){ const a=analyzeEmail(inputs.email); res={...a, ml:predictNB(NB,a.textForML), text:inputs.email}; $('marked').innerHTML=(a.headerSummary?`<b>${esc(a.headerSummary)}</b>\n\n`:'')+highlight(a.body, analyzeText(a.body).ranges); }
-  if(mode==='url'){ const an=$('anat'); if(an) an.innerHTML=''; if(inputs.url.trim()){ const u=analyzeUrl(inputs.url); if(u.error) res={error:true}; else { res={score:u.score, flags:u.flags, moves:u.score>=30?[{en:'Do not enter passwords or card details on this site.',kn:'ಈ ಸೈಟ್‌ನಲ್ಲಿ ಪಾಸ್‌ವರ್ಡ್ ಅಥವಾ ಕಾರ್ಡ್ ವಿವರ ನಮೂದಿಸಬೇಡಿ.'},{en:'Reach the organisation by typing its known address or using its app.',kn:'ತಿಳಿದ ವಿಳಾಸ ಟೈಪ್ ಮಾಡಿ ಅಥವಾ ಆ್ಯಪ್ ಮೂಲಕ ಸಂಪರ್ಕಿಸಿ.'}]:[], ml:null, text:inputs.url}; if(an) an.innerHTML=u.parts.map(p=>`<div class="s ${p.cls}"><span class="t">${esc(p.t)}</span><span class="c">${esc(L(p.c))}</span></div>`).join(''); } } }
-  if(mode==='web' && (inputs.web.trim()||inputs.webc.trim())){ const a=analyzeWebsite(inputs.web, inputs.webc); if(a.error) res={error:true}; else res={...a, ml: inputs.webc.trim()?predictNB(NB,a.textForML):null, text:inputs.web+'\n'+inputs.webc}; }
+  if(mode==='email' && inputs.email.trim()){ const a=analyzeEmail(inputs.email); res={...a, ml:predictNB(NB,a.textForML), text:inputs.email};
+    const links=[...new Set((a.links||[]).map(l=>l.u))].slice(0,3), it=liveItems(links, now), ml2=mailLive(a.sender, now);
+    res = (it && ml2) ? withLive(res, it, {flags:ml2.flags, unverified:ml2.unverified, mail:ml2.mail, moves:ml2.flags.some(f=>f.sev==='high')?[DM.mail]:[]}) : {livePending:true, pending:true}; $('marked').innerHTML=(a.headerSummary?`<b>${esc(a.headerSummary)}</b>\n\n`:'')+highlight(a.body, analyzeText(a.body).ranges); }
+  if(mode==='url'){ const an=$('anat'); if(an) an.innerHTML=''; if(inputs.url.trim()){ const u=analyzeUrl(inputs.url); if(u.error) res={error:true}; else { res={score:u.score, flags:u.flags, moves:u.score>=30?[{en:'Do not enter passwords or card details on this site.',kn:'ಈ ಸೈಟ್‌ನಲ್ಲಿ ಪಾಸ್‌ವರ್ಡ್ ಅಥವಾ ಕಾರ್ಡ್ ವಿವರ ನಮೂದಿಸಬೇಡಿ.'},{en:'Reach the organisation by typing its known address or using its app.',kn:'ತಿಳಿದ ವಿಳಾಸ ಟೈಪ್ ಮಾಡಿ ಅಥವಾ ಆ್ಯಪ್ ಮೂಲಕ ಸಂಪರ್ಕಿಸಿ.'}]:[], ml:null, text:inputs.url}; const it=liveItems([inputs.url.trim()], now); res = it ? withLive(res, it) : {livePending:true, pending:true}; if(an) an.innerHTML=u.parts.map(p=>`<div class="s ${p.cls}"><span class="t">${esc(p.t)}</span><span class="c">${esc(L(p.c))}</span></div>`).join(''); } } }
+  if(mode==='web' && (inputs.web.trim()||inputs.webc.trim())){ const a=analyzeWebsite(inputs.web, inputs.webc); if(a.error) res={error:true}; else { res={...a, ml: inputs.webc.trim()?predictNB(NB,a.textForML):null, text:inputs.web+'\n'+inputs.webc}; if(inputs.web.trim()){ const it=liveItems([inputs.web.trim()], now); res = it ? withLive(res, it) : {livePending:true, pending:true}; } } }
   if(mode==='shot' && shotFile){
     if(ocrState.key===currentKey() && ocrState.status==='done'){ const a=analyzeText(ocrState.text); res={...a, ml:predictNB(NB,ocrState.text), text:ocrState.text, shot:true}; $('marked').innerHTML=highlight(ocrState.text,a.ranges); }
     else res={shot:true, pending:true};
@@ -1817,7 +2062,7 @@ function runScan(ask){
   if(mode==='job' && inputs.job.trim()){ const a=analyzeJob(inputs.job); res={...a, ml:predictNB(NB,inputs.job)}; $('marked').innerHTML=highlight(inputs.job,a.ranges); }
   if(mode==='journey'){ const a=analyzeJourney(); if(a) res=a; }
   if(mode==='qr' && (qrFile || (qrState.status==='error' && qrState.key===currentKey()))){
-    if(qrState.key===currentKey() && qrState.status==='done'){ res=analyzeQR(qrState.text); if(res.ranges&&res.ranges.length) $('marked').innerHTML=highlight(res.text,res.ranges); }
+    if(qrState.key===currentKey() && qrState.status==='done'){ res=analyzeQR(qrState.text); if(res.qr && res.qr.kind==='url'){ const it=liveItems([qrState.text.trim()], now); res = it ? withLive(res, it) : {livePending:true, pending:true, qrLive:true}; } else if(res.ranges&&res.ranges.length) $('marked').innerHTML=highlight(res.text,res.ranges); }
     else res={qrPending:true, pending:true};
   }
   if($('marked').innerHTML) $('markedH').hidden=false;
@@ -2171,7 +2416,7 @@ document.addEventListener('click',e=>{ const b=e.target.closest('#quizCard [data
 function applyBig(){ requestAnimationFrame(()=>{ if(typeof snapHero==='function') snapHero(); }); const on=store.get('ec-big',false); document.documentElement.classList.toggle('big',on); const b=$('bigBtn'); if(b){ b.setAttribute('aria-pressed',String(on)); } }
 
 /* ======================= Result render ======================= */
-const RESICON = {safe:'ok', warn:'warn', danger:'x', none:'search', ctx:'info'};
+const RESICON = {safe:'ok', warn:'warn', danger:'x', none:'search', ctx:'info', unv:'info'};
 /* ---- context questions: earlier request? who sent it? ---- */
 let ctxAns={key:null, req:null, sender:null};
 function ctxKey(){ return mode+'|'+(last&&last.text||''); }
@@ -2182,7 +2427,8 @@ function ctxDetectSender(text){
 }
 function ctxSync(){ if(!last || ctxAns.key===ctxKey()) return; ctxAns={key:ctxKey(), req:null, sender:last.text?ctxDetectSender(last.text):null}; }
 const askContext = () => !!(last && !last.error && !last.pending && !last.qr && !last.journey && mode!=='url' && mode!=='web' && last.text && (last.ctx&&last.ctx.length || (fuse(last.score,last.ml,last.safeCue)>=30 && fuse(last.score,last.ml,last.safeCue)<60)));
-function finalScore(){
+function finalScore(){ const s=fusedScore(); return s==null ? s : Math.max(s, (last && last.floor) || 0); }
+function fusedScore(){
   if(!last || last.error || last.pending) return null;
   let s = fuse(last.score, last.ml, last.safeCue);
   if(!askContext()) return s;
@@ -2194,7 +2440,7 @@ function finalScore(){
   if(ctxAns.req==='no' && ctxAns.sender==='unknown') s=Math.max(s,62);
   return Math.max(0, Math.min(100, Math.round(s)));
 }
-function vband(s){ return (last && last.ctx && last.ctx.length && (ctxAns.req==null||ctxAns.req==='unsure') && s<30) ? 'ctx' : band(s); }
+function vband(s){ if(last && last.unverified && s<30) return 'unv'; return (last && last.ctx && last.ctx.length && (ctxAns.req==null||ctxAns.req==='unsure') && s<30) ? 'ctx' : band(s); }
 function ctxFlags(){
   if(!askContext()) return [];
   const f=[];
@@ -2216,9 +2462,9 @@ function ctxHTML(){
     <p class="small muted" style="margin-top:8px">${kn?'ನಿಮ್ಮ ಉತ್ತರಗಳು ಈ ಸಾಧನದಲ್ಲೇ ಇರುತ್ತವೆ.':'Your answers stay on this device.'}</p></div>`;
 }
 /* ---- local explanation engine ---- */
-const TYPES = {invest:{en:'Investment / trading scam',kn:'ಹೂಡಿಕೆ / ಟ್ರೇಡಿಂಗ್ ವಂಚನೆ'},novalid:{en:'Investment / trading scam',kn:'ಹೂಡಿಕೆ / ಟ್ರೇಡಿಂಗ್ ವಂಚನೆ'},apk:{en:'Malicious app file (APK)',kn:'ಹಾನಿಕಾರಕ ಆ್ಯಪ್ ಫೈಲ್ (APK)'},esim:{en:'SIM / eSIM takeover',kn:'SIM / eSIM ಕಬಳಿಕೆ'},mule:{en:'Money-mule recruitment',kn:'ಹಣ ಸಾಗಣೆ (ಮ್ಯೂಲ್) ನೇಮಕಾತಿ'},boss:{en:'Boss / CEO impersonation',kn:'ಬಾಸ್ / CEO ನಟನೆ'},kyc:{en:'KYC phishing',kn:'KYC ಫಿಶಿಂಗ್'},upipin:{en:'UPI collect-request scam',kn:'UPI collect request ವಂಚನೆ'},secrecy:{en:'Digital arrest / impersonation',kn:'ಡಿಜಿಟಲ್ ಅರೆಸ್ಟ್ / ನಟನೆ'},power:{en:'Power-cut scam',kn:'ವಿದ್ಯುತ್ ಕಡಿತ ವಂಚನೆ'},scheme:{en:'Government-scheme fee scam',kn:'ಸರ್ಕಾರಿ ಯೋಜನೆ ಶುಲ್ಕ ವಂಚನೆ'},challan:{en:'Fake e-challan',kn:'ನಕಲಿ ಇ-ಚಲನ್'},family:{en:'Relative impersonation',kn:'ಸಂಬಂಧಿಕರಂತೆ ನಟನೆ'},gulf:{en:'Overseas job scam',kn:'ವಿದೇಶಿ ಉದ್ಯೋಗ ವಂಚನೆ'},job:{en:'Task / job scam',kn:'ಟಾಸ್ಕ್ / ಉದ್ಯೋಗ ವಂಚನೆ'},otpshare:{en:'OTP theft',kn:'OTP ಕಳ್ಳತನ'},remote:{en:'Remote-access scam',kn:'ರಿಮೋಟ್ ಆಕ್ಸೆಸ್ ವಂಚನೆ'},prize:{en:'Prize / lottery scam',kn:'ಬಹುಮಾನ / ಲಾಟರಿ ವಂಚನೆ'},parcel:{en:'Parcel scam',kn:'ಪಾರ್ಸೆಲ್ ವಂಚನೆ'},creds:{en:'Credential phishing',kn:'ಲಾಗಿನ್ ಫಿಶಿಂಗ್'},link:{en:'Phishing link',kn:'ಫಿಶಿಂಗ್ ಲಿಂಕ್'},money:{en:'Payment fraud',kn:'ಪಾವತಿ ವಂಚನೆ'},threat:{en:'Threat-based scam',kn:'ಬೆದರಿಕೆ ವಂಚನೆ'},email:{en:'Spoofed email',kn:'ನಕಲಿ ಇಮೇಲ್'},site:{en:'Cloned website',kn:'ನಕಲಿ ವೆಬ್‌ಸೈಟ್'},jobfake:{en:'Fake job or internship',kn:'ನಕಲಿ ಉದ್ಯೋಗ / ಇಂಟರ್ನ್‌ಶಿಪ್'},qrpay:{en:'QR payment trap',kn:'QR ಪಾವತಿ ಬಲೆ'}};
+const TYPES = {betting:{en:'Betting / gambling app',kn:'ಬೆಟ್ಟಿಂಗ್ / ಜೂಜಿನ ಆ್ಯಪ್'},invest:{en:'Investment / trading scam',kn:'ಹೂಡಿಕೆ / ಟ್ರೇಡಿಂಗ್ ವಂಚನೆ'},novalid:{en:'Investment / trading scam',kn:'ಹೂಡಿಕೆ / ಟ್ರೇಡಿಂಗ್ ವಂಚನೆ'},apk:{en:'Malicious app file (APK)',kn:'ಹಾನಿಕಾರಕ ಆ್ಯಪ್ ಫೈಲ್ (APK)'},esim:{en:'SIM / eSIM takeover',kn:'SIM / eSIM ಕಬಳಿಕೆ'},mule:{en:'Money-mule recruitment',kn:'ಹಣ ಸಾಗಣೆ (ಮ್ಯೂಲ್) ನೇಮಕಾತಿ'},boss:{en:'Boss / CEO impersonation',kn:'ಬಾಸ್ / CEO ನಟನೆ'},kyc:{en:'KYC phishing',kn:'KYC ಫಿಶಿಂಗ್'},upipin:{en:'UPI collect-request scam',kn:'UPI collect request ವಂಚನೆ'},secrecy:{en:'Digital arrest / impersonation',kn:'ಡಿಜಿಟಲ್ ಅರೆಸ್ಟ್ / ನಟನೆ'},power:{en:'Power-cut scam',kn:'ವಿದ್ಯುತ್ ಕಡಿತ ವಂಚನೆ'},scheme:{en:'Government-scheme fee scam',kn:'ಸರ್ಕಾರಿ ಯೋಜನೆ ಶುಲ್ಕ ವಂಚನೆ'},challan:{en:'Fake e-challan',kn:'ನಕಲಿ ಇ-ಚಲನ್'},family:{en:'Relative impersonation',kn:'ಸಂಬಂಧಿಕರಂತೆ ನಟನೆ'},gulf:{en:'Overseas job scam',kn:'ವಿದೇಶಿ ಉದ್ಯೋಗ ವಂಚನೆ'},job:{en:'Task / job scam',kn:'ಟಾಸ್ಕ್ / ಉದ್ಯೋಗ ವಂಚನೆ'},otpshare:{en:'OTP theft',kn:'OTP ಕಳ್ಳತನ'},remote:{en:'Remote-access scam',kn:'ರಿಮೋಟ್ ಆಕ್ಸೆಸ್ ವಂಚನೆ'},prize:{en:'Prize / lottery scam',kn:'ಬಹುಮಾನ / ಲಾಟರಿ ವಂಚನೆ'},parcel:{en:'Parcel scam',kn:'ಪಾರ್ಸೆಲ್ ವಂಚನೆ'},creds:{en:'Credential phishing',kn:'ಲಾಗಿನ್ ಫಿಶಿಂಗ್'},link:{en:'Phishing link',kn:'ಫಿಶಿಂಗ್ ಲಿಂಕ್'},money:{en:'Payment fraud',kn:'ಪಾವತಿ ವಂಚನೆ'},threat:{en:'Threat-based scam',kn:'ಬೆದರಿಕೆ ವಂಚನೆ'},email:{en:'Spoofed email',kn:'ನಕಲಿ ಇಮೇಲ್'},site:{en:'Cloned website',kn:'ನಕಲಿ ವೆಬ್‌ಸೈಟ್'},jobfake:{en:'Fake job or internship',kn:'ನಕಲಿ ಉದ್ಯೋಗ / ಇಂಟರ್ನ್‌ಶಿಪ್'},qrpay:{en:'QR payment trap',kn:'QR ಪಾವತಿ ಬಲೆ'}};
 const ORGS = [[/\bsebi\b/i,'SEBI'],[/\bjio\b/i,'Jio'],[/\bsbi\b|state bank|yono/i,'SBI'],[/canara/i,'Canara Bank'],[/karnataka ?bank/i,'Karnataka Bank'],[/\bhdfc/i,'HDFC Bank'],[/\bicici/i,'ICICI Bank'],[/mescom|ಮೆಸ್ಕಾಂ/i,'MESCOM'],[/bescom|ಬೆಸ್ಕಾಂ/i,'BESCOM'],[/\bcbi\b/i,'CBI'],[/police|crime branch|ಪೊಲೀಸ್/i,'Police'],[/fedex/i,'FedEx'],[/\brbi\b/i,'RBI'],[/flipkart/i,'Flipkart'],[/amazon/i,'Amazon'],[/airtel/i,'Airtel'],[/ksrtc/i,'KSRTC'],[/gruha ?lakshmi|ಗೃಹಲಕ್ಷ್ಮಿ/i,'Govt of Karnataka'],[/india ?post/i,'India Post'],[/income ?tax/i,'Income Tax Dept'],[/netflix/i,'Netflix'],[/microsoft/i,'Microsoft']];
-const PRIORITY = ['upipin','secrecy','esim','apk','novalid','invest','mule','power','scheme','challan','boss','family','gulf','job','otpshare','remote','prize','parcel','creds','money','threat'];
+const PRIORITY = ['betting','upipin','secrecy','esim','apk','novalid','invest','mule','power','scheme','challan','boss','family','gulf','job','otpshare','remote','prize','parcel','creds','money','threat'];
 function explain(r, s){
   const ids = new Set((r.flags||[]).filter(f=>f.id).map(f=>f.id));
   const riskyLink = (r.flags||[]).some(f=>f.sev!=='safe' && /^Risky link/.test(f.label.en));
@@ -2242,6 +2488,9 @@ function explain(r, s){
   } else if(s>=30){
     en = `This message has warning signs${org?` and mentions ${org}`:''}: ${bad.map(f=>f.label.en).join('; ')||'unusual wording'}. Check with the organisation through its official app before you act.`;
     kn = `ಈ ಸಂದೇಶದಲ್ಲಿ ಎಚ್ಚರಿಕೆಯ ಲಕ್ಷಣಗಳಿವೆ${org?` (${org} ಉಲ್ಲೇಖ)`:''}: ${bad.map(f=>f.label.kn||f.label.en).join('; ')||'ಅಸಾಮಾನ್ಯ ಪದಗಳು'}. ಕ್ರಮ ಕೈಗೊಳ್ಳುವ ಮೊದಲು ಅಧಿಕೃತ ಆ್ಯಪ್‌ನಲ್ಲಿ ಪರಿಶೀಲಿಸಿ.`;
+  } else if(r.unverified){
+    en = `Echchara could not open this website to check what is on it, so it will not call it safe.${bad.length?` Warning signs: ${bad.map(f=>f.label.en).join('; ')}.`:''} Open it only if you trust who sent it, and never type a password, OTP or card number there.`;
+    kn = `ಈ ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲಿ ಏನಿದೆ ಎಂದು ಎಚ್ಚರಕ್ಕೆ ನೋಡಲಾಗಲಿಲ್ಲ, ಹಾಗಾಗಿ ಇದನ್ನು ಸುರಕ್ಷಿತ ಎನ್ನುವುದಿಲ್ಲ.${bad.length?` ಎಚ್ಚರಿಕೆ ಲಕ್ಷಣಗಳು: ${bad.map(f=>f.label.kn||f.label.en).join('; ')}.`:''} ಕಳುಹಿಸಿದವರನ್ನು ನಂಬಿದರೆ ಮಾತ್ರ ತೆರೆಯಿರಿ, ಅಲ್ಲಿ ಪಾಸ್‌ವರ್ಡ್, OTP ಅಥವಾ ಕಾರ್ಡ್ ಸಂಖ್ಯೆ ಟೈಪ್ ಮಾಡಬೇಡಿ.`;
   } else if(r.ctx && r.ctx.length && (ctxAns.req==null||ctxAns.req==='unsure')){
     en = `This message refers to an earlier request or conversation${r.specific?'':' but gives nothing that proves who sent it'}. Echchara will not call it safe or a scam without context. Answer the two questions below, and do not share codes or pay until you have checked with the organisation directly.`;
     kn = `ಈ ಸಂದೇಶ ಹಿಂದಿನ ವಿನಂತಿ ಅಥವಾ ಮಾತುಕತೆಯನ್ನು ಉಲ್ಲೇಖಿಸುತ್ತದೆ${r.specific?'':', ಆದರೆ ಕಳುಹಿಸಿದವರು ಯಾರು ಎಂಬುದಕ್ಕೆ ಪುರಾವೆ ಇಲ್ಲ'}. ಸಂದರ್ಭ ತಿಳಿಯದೆ ಎಚ್ಚರ ಇದನ್ನು ಸುರಕ್ಷಿತ ಅಥವಾ ವಂಚನೆ ಎನ್ನುವುದಿಲ್ಲ. ಕೆಳಗಿನ ಎರಡು ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸಿ. ಸಂಸ್ಥೆಯೊಂದಿಗೆ ನೇರವಾಗಿ ಖಚಿತಪಡಿಸುವವರೆಗೆ ಕೋಡ್ ಹಂಚಬೇಡಿ, ಹಣ ಕೊಡಬೇಡಿ.`;
@@ -2255,7 +2504,7 @@ function explain(r, s){
 /* ---- read aloud (browser voice) ---- */
 const canSpeak = 'speechSynthesis' in window;
 let speaking=false;
-const VCLIP_LIST=["01c3a684","025236de","02687aa0","04870822","0567ec16","0760d387","08289003","086cfe19","08add82f","0b661ab8","0b91801c","0cd98028","0d370f4b","0de5c7b2","12a7d68e","12add409","138727b0","15ff0a2a","1b1e1b2c","1b34a057","1b386975","1cbd607f","1df1f8c4","1e2df62e","22afa97d","233ed351","23581962","23cc7894","247e59e7","26cff778","2b709e58","2e94598f","2ece329a","2f2525c3","35269546","3b489b58","3cc8b4ac","3df2bce8","4116c341","42b0c7c1","43df6b04","44bbf809","44c548c3","45a22802","46dc1e1e","47dd699f","485b48ac","485f8981","486519e3","48f385ea","4c77c37d","4c8e5bcc","4ecaa217","51d18c94","52a24a2b","53d2018d","5498935b","54bfb369","54eaf1b7","568cdc06","58334007","597d5c17","5a6efc3a","5c605d08","5e110d81","5ea131af","602f2804","60cdcbef","612a7f17","612ef7bb","615805de","61adcc50","62645d2d","62e6e33c","67428e19","69f73f17","6a86f90a","6ce825d0","6e7a3ab5","70242675","71e7951e","7227d552","74b65e6b","74eb7e62","75436059","75fe342e","7744d03d","776f3726","77c6edf9","7af7496a","7f3da49c","807eee86","80a1ff84","80a7ec51","810bdaa2","824250b1","83975bdc","86f804ae","871a2aeb","8a10226e","8eac3837","8ebf5e09","8fa83cf9","91e0867c","94f02077","97935014","97ebbbad","982ff8ba","99824b85","99e69d63","9b9280cf","9c9bedef","9d37c814","9d7fef18","a0298868","a06be119","a0a4984f","a2c5464c","a49cf6ad","a4ba6864","a71e9bd9","a84f90fb","a908af30","ab390bdf","ac837889","ac8c8703","acafe885","acd230d4","ad10ffd9","ad4520a2","b05868d1","b0ad19f2","b3a7e72e","b4ae85ac","b5f86eaa","b6bcf903","b7480214","b889214d","b8d40844","b8d7f691","ba5ce17b","bfc81414","c1845d8e","c36c4d7a","c3a25aba","c48b2f8f","c762f86d","c7861505","cb848394","ce0d8e45","ce15e9c8","ce4d81d5","cffdcb09","d076b0a5","d2c211b8","d3f9f3f7","d51ab029","dd108ee5","dd6738e5","defc0af5","dfc95ace","e07b775f","e0db9c21","e0e5c09d","e31b1b19","e73e5b59","e7df6e2b","e831ece4","e96f45eb","ebd9c8df","ec7247f8","ee35f0c0","ef693f37","f003b419","f26d4c31","f4c33879","f51f193e","f67a2b19","fd2cb5e1","fed3a194","ff806953"];
+const VCLIP_LIST=["en/008494c1","en/00e6cf3e","en/011d0f7b","en/02c4084f","en/03be6f6f","en/03d43d65","en/045b5f97","en/07b1979c","en/08ace754","en/09dc0d54","en/0a5c2452","en/0ac2435e","en/0b056cd9","en/0c3f2b9f","en/0cb99419","en/0d31e867","en/0f6b9fda","en/0f853358","en/102b7a7a","en/112b1b1c","en/11ba03e0","en/134a0824","en/1379f1d3","en/154c89db","en/182385cf","en/1b7bc607","en/1c1540cc","en/1ccf8a4a","en/1d53137b","en/1d9c26a4","en/1ded6acc","en/1dee47d9","en/1ef78de9","en/20573c80","en/20cada31","en/210390cb","en/214e9f65","en/21840c81","en/2253338a","en/227da041","en/22f25a99","en/24360ff0","en/248d7208","en/25a3426c","en/2690a864","en/26b48531","en/28e5fd3f","en/2dfec06f","en/2f4d5147","en/32a3a461","en/342f6b6e","en/3468a0ad","en/3532f4a2","en/361c420b","en/37689159","en/37ce6bcc","en/3822e025","en/3844ccf3","en/3a2159cd","en/3a77da89","en/3b6be7ce","en/3dedf80d","en/3edcc5c5","en/3f0d7b2c","en/40948b54","en/40f78bee","en/4108eaed","en/4177dec2","en/41e1b012","en/425226d0","en/434e27e9","en/45e8ebf2","en/4646d56a","en/46e6ee87","en/4d782e77","en/4e4eb2e6","en/4eb0169b","en/4f43bbc4","en/4f5ad399","en/50bb04ea","en/5258b2a6","en/52c29c9a","en/536a75b2","en/54119ccb","en/555be00b","en/56dbaed5","en/5782de5e","en/57fd6b76","en/592c84c5","en/5953065d","en/5aa8b5cb","en/5e2186f7","en/5e2898d2","en/5e7f1541","en/5eb90914","en/61472757","en/625e0fd2","en/63c642a0","en/64862c53","en/65531714","en/68ba4e0f","en/6a4a7c53","en/6ae545e3","en/6d22fd28","en/6f2ded39","en/6f52fadc","en/70c7c627","en/70da0038","en/71a99cc7","en/73172ae8","en/75d7b685","en/788c834a","en/78959c03","en/7936cb64","en/7c9dda78","en/81b3d424","en/81c38bd5","en/83bd56f1","en/846378e1","en/84ff8524","en/8673b78f","en/8898aadb","en/88ecdff5","en/88fd8b33","en/8b4f1c82","en/8c34ded7","en/8cbc7e25","en/8e24ffc9","en/904e5b1a","en/917ef0d0","en/949427bb","en/950a16e6","en/955efeb7","en/989d98e6","en/99c0f49d","en/9a075c88","en/9b0107cd","en/9c8b940f","en/9ce0e36f","en/9db8ce92","en/9e4ebfa6","en/9e6f242c","en/9f3bd28f","en/9f8eaf08","en/9fdf6478","en/9fe3eefa","en/a1e9dbae","en/a1f687ad","en/a278af28","en/a34c1a99","en/a38b7c3e","en/a488c614","en/a4aca3f0","en/a5cb44f1","en/a5fd3277","en/a7adfd33","en/a93731d0","en/a9e8d237","en/ab6304e3","en/abb6dede","en/ac592cea","en/ac8ddde7","en/b18e3e07","en/b1a54ada","en/b3781b1b","en/b63a55dd","en/b9fabf66","en/bb147244","en/bcc3f61b","en/be858c9c","en/bf18836f","en/c203d79e","en/c2a667df","en/c7734945","en/cbd9d37e","en/cc9e5ada","en/ceb27971","en/d007d677","en/d0c1bd52","en/d1486b0b","en/d3efa4b1","en/d4c6ebbc","en/d6c4746b","en/d72cce05","en/d73cd5bb","en/d8d7bbb2","en/dc3939b8","en/dc919050","en/dfe74ab1","en/e1c0b4b0","en/e1c571bb","en/e286f286","en/e293b06c","en/e32ab469","en/e57e7631","en/e910b8d9","en/eb6d14ce","en/ec283dd2","en/ef276f9f","en/ef484baa","en/efb0cb64","en/f0a92138","en/f0d4ab1d","en/f0fd1e41","en/f35b85a5","en/f447083e","en/f479c705","en/f61ae720","en/f6866bb9","en/fa7ef8db","en/fa8063b0","en/fb384576","en/fcbf62b1","en/fe41a928","en/fe432b50","kn/01c3a684","kn/025236de","kn/02687aa0","kn/04870822","kn/0567ec16","kn/0760d387","kn/08289003","kn/086cfe19","kn/08add82f","kn/0b661ab8","kn/0b91801c","kn/0cd98028","kn/0d370f4b","kn/0de5c7b2","kn/10a58946","kn/12a7d68e","kn/12add409","kn/138727b0","kn/14d7af8d","kn/15ff0a2a","kn/1974f702","kn/1b1e1b2c","kn/1b34a057","kn/1b386975","kn/1cbd607f","kn/1df1f8c4","kn/1e2df62e","kn/22afa97d","kn/233ed351","kn/23581962","kn/23cc7894","kn/247e59e7","kn/26cff778","kn/2b709e58","kn/2e94598f","kn/2ece329a","kn/2f200aa3","kn/2f2525c3","kn/35269546","kn/3b489b58","kn/3cc8b4ac","kn/3df2bce8","kn/4116c341","kn/42b0c7c1","kn/42cb22d3","kn/433a6492","kn/43df6b04","kn/44bbf809","kn/44c548c3","kn/45a22802","kn/46dc1e1e","kn/479570d3","kn/47dd699f","kn/485b48ac","kn/485f8981","kn/486519e3","kn/48f385ea","kn/4c77c37d","kn/4c8e5bcc","kn/4ecaa217","kn/51d18c94","kn/52a24a2b","kn/53d2018d","kn/5498935b","kn/54bfb369","kn/54eaf1b7","kn/568cdc06","kn/58334007","kn/597d5c17","kn/598f479a","kn/5a6efc3a","kn/5c605d08","kn/5e110d81","kn/5ea131af","kn/602f2804","kn/60cdcbef","kn/612a7f17","kn/612ef7bb","kn/615805de","kn/61adcc50","kn/62645d2d","kn/62e6e33c","kn/6464f72b","kn/6532e0b4","kn/67428e19","kn/69e0b31d","kn/69f73f17","kn/6a86f90a","kn/6ce825d0","kn/6e7a3ab5","kn/70242675","kn/716d5ae8","kn/71e7951e","kn/7227d552","kn/72eb3b7d","kn/74b65e6b","kn/74eb7e62","kn/75436059","kn/75fe342e","kn/762f9d0f","kn/7744d03d","kn/776f3726","kn/77c6edf9","kn/7af7496a","kn/7f3da49c","kn/807eee86","kn/80a1ff84","kn/80a7ec51","kn/810bdaa2","kn/824250b1","kn/83975bdc","kn/86f804ae","kn/871a2aeb","kn/88842a31","kn/8a10226e","kn/8b7f46f3","kn/8eac3837","kn/8ebf5e09","kn/8fa83cf9","kn/913618be","kn/91e0867c","kn/93e9fb66","kn/941d2ba6","kn/94f02077","kn/97935014","kn/97ebbbad","kn/982ff8ba","kn/99824b85","kn/99e69d63","kn/9b9280cf","kn/9bf509fa","kn/9c9bedef","kn/9d37c814","kn/9d7fef18","kn/a0298868","kn/a06be119","kn/a0a4984f","kn/a2c5464c","kn/a49cf6ad","kn/a4ba6864","kn/a71e9bd9","kn/a84f90fb","kn/a8ff2549","kn/a908af30","kn/aac37385","kn/ab390bdf","kn/ac837889","kn/ac8c8703","kn/acafe885","kn/acd230d4","kn/ad10ffd9","kn/ad4520a2","kn/b05868d1","kn/b0ad19f2","kn/b15136bf","kn/b2a062df","kn/b3a7e72e","kn/b4ae85ac","kn/b5f86eaa","kn/b6bcf903","kn/b7480214","kn/b889214d","kn/b8d40844","kn/b8d7f691","kn/ba24b431","kn/ba5ce17b","kn/bb02e024","kn/bd8428c1","kn/be4d8c96","kn/bfc81414","kn/c180d180","kn/c1845d8e","kn/c36c4d7a","kn/c3a25aba","kn/c48b2f8f","kn/c762f86d","kn/c7861505","kn/cb848394","kn/cd2d69d2","kn/ce0d8e45","kn/ce15e9c8","kn/ce4d81d5","kn/cffdcb09","kn/d076b0a5","kn/d2c211b8","kn/d3f9f3f7","kn/d51ab029","kn/d589dda3","kn/db0311fb","kn/dd108ee5","kn/dd6738e5","kn/defc0af5","kn/dfc95ace","kn/e07b775f","kn/e0db9c21","kn/e0e5c09d","kn/e31b1b19","kn/e73e5b59","kn/e7df6e2b","kn/e831ece4","kn/e96f45eb","kn/ebd9c8df","kn/ec7247f8","kn/ee35f0c0","kn/ef693f37","kn/f003b419","kn/f26d4c31","kn/f3a0e928","kn/f4c33879","kn/f51f193e","kn/f67a2b19","kn/fd2cb5e1","kn/fde56532","kn/fed3a194","kn/ff806953"];
 /* ---- voice assistant: reads pages and results aloud in Kannada or English, and listens to a spoken message ---- */
 const VA={rate:store.get('ec-va-rate',0.9), auto:store.get('ec-va-auto',false), queue:[], listening:false, lastSpoken:''};
 function voiceFor(code){ try{ return speechSynthesis.getVoices().find(v=>v.lang && v.lang.toLowerCase().replace('_','-').startsWith(code)); }catch(e){ return null; } }
@@ -2297,7 +2546,7 @@ function pageScript(lg){
   return base;
 }
 const VTXT={
- verdict:{safe:{en:'Looks safe.',kn:'ಸುರಕ್ಷಿತವಾಗಿ ಕಾಣುತ್ತದೆ.'},warn:{en:'Be careful. This looks suspicious.',kn:'ಎಚ್ಚರಿಕೆ. ಇದು ಅನುಮಾನಾಸ್ಪದವಾಗಿ ಕಾಣುತ್ತದೆ.'},danger:{en:'Danger. This is very likely a scam.',kn:'ಅಪಾಯ. ಇದು ಬಹುತೇಕ ವಂಚನೆ.'},ctx:{en:'Not sure yet. Answer the two questions on the screen.',kn:'ಇನ್ನೂ ಖಚಿತವಿಲ್ಲ. ಪರದೆಯ ಮೇಲಿನ ಎರಡು ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸಿ.'}},
+ verdict:{unv:{en:'Unverified. Echchara could not check this website. Be careful.',kn:'ಪರಿಶೀಲಿಸಲಾಗಿಲ್ಲ. ಎಚ್ಚರಕ್ಕೆ ಈ ವೆಬ್‌ಸೈಟ್ ಪರಿಶೀಲಿಸಲಾಗಲಿಲ್ಲ. ಎಚ್ಚರಿಕೆಯಿಂದಿರಿ.'},safe:{en:'Looks safe.',kn:'ಸುರಕ್ಷಿತವಾಗಿ ಕಾಣುತ್ತದೆ.'},warn:{en:'Be careful. This looks suspicious.',kn:'ಎಚ್ಚರಿಕೆ. ಇದು ಅನುಮಾನಾಸ್ಪದವಾಗಿ ಕಾಣುತ್ತದೆ.'},danger:{en:'Danger. This is very likely a scam.',kn:'ಅಪಾಯ. ಇದು ಬಹುತೇಕ ವಂಚನೆ.'},ctx:{en:'Not sure yet. Answer the two questions on the screen.',kn:'ಇನ್ನೂ ಖಚಿತವಿಲ್ಲ. ಪರದೆಯ ಮೇಲಿನ ಎರಡು ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸಿ.'}},
  safeTail:{en:'If money or a code is involved, confirm with the sender on a number you already know.',kn:'ಹಣ ಅಥವಾ ಕೋಡ್ ವಿಷಯವಿದ್ದರೆ, ನಿಮಗೆ ತಿಳಿದ ಸಂಖ್ಯೆಯ ಮೂಲಕ ಕಳುಹಿಸಿದವರೊಂದಿಗೆ ಖಚಿತಪಡಿಸಿ.'},
  dangerTail:{en:'Do not click, pay or share anything.',kn:'ಕ್ಲಿಕ್ ಮಾಡಬೇಡಿ, ಪಾವತಿಸಬೇಡಿ, ಏನನ್ನೂ ಹಂಚಿಕೊಳ್ಳಬೇಡಿ.'},
  typeIntro:{en:'Type of scam:',kn:'ವಂಚನೆಯ ವಿಧ:'},
@@ -2334,10 +2583,10 @@ function pageSegments(lg){
 /* recorded Kannada clips: voice/kn/<hash>.mp3, listed in VCLIPS */
 function vHash(x){ let h=0x811c9dc5; const t=x.replace(/\s+/g,' ').trim(); for(let i=0;i<t.length;i++){ h^=t.charCodeAt(i); h=Math.imul(h,0x01000193)>>>0; } return h.toString(16).padStart(8,'0'); }
 const VCLIPS=new Set(typeof VCLIP_LIST!=='undefined'?VCLIP_LIST:[]);
-function clipUrl(x){ const h=vHash(x); return VCLIPS.has(h) ? 'voice/kn/'+h+'.mp3' : null; }
+function clipUrl(x, lg){ const k=lg+'/'+vHash(x); return VCLIPS.has(k) ? 'voice/'+k+'.mp3' : null; }
 function vaPlay(segs, lg){
   vaStop();
-  const items=segs.filter(Boolean).map(x=>({x, url: lg==='kn'?clipUrl(x):null}));
+  const items=segs.filter(Boolean).map(x=>({x, url: clipUrl(x, lg)}));
   if(!items.length) return;
   VA.replay=()=>vaPlay(segs, lg);
   const dev=vaVoice(lg);
@@ -2360,23 +2609,27 @@ function sayWithDevice(x, lg, v, done){
   const one=()=>{ if(!VA.playing) return; if(k>=parts.length){ done(); return; } const u=new SpeechSynthesisUtterance(parts[k++]); if(v) u.voice=v; u.lang=lg==='kn'?'kn-IN':'en-IN'; u.rate=VA.rate; u.onend=one; u.onerror=one; speechSynthesis.speak(u); };
   one();
 }
-function voiceCorpus(){
+function voiceCorpus(lg='kn'){
+  LIVE_SKIP=true; try{ return voiceCorpus0(lg); } finally{ LIVE_SKIP=false; }
+}
+function voiceCorpus0(lg){
   const out=new Set(); const add=x=>{ if(x && typeof x==='string') out.add(x.replace(/\s+/g,' ').trim()); };
-  const lg='kn', pick=o=>o==null?'':(typeof o==='string'?o:(o[lg]||''));
-  Object.values(PAGE_SCRIPTS).forEach(o=>add(o.kn));
+  const pick=o=>o==null?'':(typeof o==='string'?o:(o[lg]||''));
+  Object.values(PAGE_SCRIPTS).forEach(o=>add(o[lg]));
   if(typeof ALERTS!=='undefined') ALERTS.forEach(a=>{ add(pick(a.t)); add(pick(a.move)); });
-  Object.values(VTXT).forEach(v=>{ if(v.kn) add(v.kn); else Object.values(v).forEach(x=>add(x.kn)); });
-  Object.values(TYPES).forEach(x=>add(x.kn));
-  RULES.forEach(r=>{ add(r.label.kn); if(r.do) add(r.do.kn); });
+  Object.values(VTXT).forEach(v=>{ if(v[lg]) add(v[lg]); else Object.values(v).forEach(x=>add(x[lg])); });
+  Object.values(TYPES).forEach(x=>add(x[lg]));
+  RULES.forEach(r=>{ add(r.label[lg]); if(r.do) add(r.do[lg]); });
+  Object.values(DL).forEach(o=>add(o[lg])); Object.values(DM).forEach(o=>add(o[lg]));
   const keep={mode, lang, inputs:{...inputs}, last};
-  lang='kn';
-  const runText=(m, v)=>{ mode=m; if(m==='journey') v.forEach((x,k)=>inputs['j'+(k+1)]=x); else inputs[m]=v; runScan(false); if(!last||last.error||last.pending) return; resultSegments('kn').forEach(add); (last.flags||[]).forEach(f=>{ if(f.sev==='high'||f.sev==='mid') add(pick(f.label)); }); (last.moves||[]).forEach(m2=>add(pick(m2))); };
+  lang=lg;
+  const runText=(m, v)=>{ mode=m; if(m==='journey') v.forEach((x,k)=>inputs['j'+(k+1)]=x); else inputs[m]=v; runScan(false); if(!last||last.error||last.pending) return; resultSegments(lg).forEach(add); (last.flags||[]).forEach(f=>{ if(f.sev==='high'||f.sev==='mid') add(pick(f.label)); }); (last.moves||[]).forEach(m2=>add(pick(m2))); };
   Object.entries(SAMPLES).forEach(([m,list])=>{ if(m==='web') return; list.forEach(x=>runText(m, x.v)); });
   if(typeof JOB_SAMPLES!=='undefined') JOB_SAMPLES.forEach(x=>runText('job', x.v));
   if(typeof JOURNEY_SAMPLES!=='undefined') JOURNEY_SAMPLES.forEach(x=>runText('journey', x.v));
-  if(typeof QR_SAMPLES!=='undefined') QR_SAMPLES.forEach(x=>{ last=analyzeQR(x.v); resultSegments('kn').forEach(add); });
+  if(typeof QR_SAMPLES!=='undefined') QR_SAMPLES.forEach(x=>{ last=analyzeQR(x.v); resultSegments(lg).forEach(add); });
   mode=keep.mode; lang=keep.lang; Object.assign(inputs, keep.inputs); last=keep.last;
-  return [...out].filter(x=>/[ಀ-೿]/.test(x));
+  return [...out].filter(x=>lg==='kn' ? /[ಀ-೿]/.test(x) : !/[ಀ-೿]/.test(x));
 }
 function vaReadPage(){ vaPlay(pageSegments(lang), lang); }
 function vaReadResult(){ const segs=resultSegments(lang); if(segs.length) vaPlay(segs, lang); }
@@ -2437,6 +2690,11 @@ function renderVerdict(){
     else { v.innerHTML=`<div class="waitbox later"><b>${kn?'QR ಕೋಡ್ ಓದುತ್ತಿದೆ':'Reading the QR code'}</b><p class="small muted" id="qrSlow" hidden>${kn?'ದೊಡ್ಡ ಫೋಟೋ ಓದಲು ಒಂದು ಕ್ಷಣ ಬೇಕು. ಎಲ್ಲವೂ ನಿಮ್ಮ ಸಾಧನದಲ್ಲೇ.':'Large photos take a moment. Everything stays on your device.'}</p></div><div class="skel later" aria-hidden="true"><div class="sk-top"><i class="sk-ic"></i><div><i class="sk-l w60"></i><i class="sk-l w80"></i></div><i class="sk-n"></i></div><i class="sk-bar"></i><i class="sk-l w100"></i><i class="sk-l w90"></i><i class="sk-l w70"></i></div>`; setTimeout(()=>{ const q=$('qrSlow'); if(q) q.hidden=false; }, 1000); }
     return;
   }
+  if(last.livePending){
+    const kn=lang==='kn';
+    v.innerHTML=`<div class="waitbox" role="status"><b style="display:flex;gap:10px;align-items:center"><span class="spin" aria-hidden="true"></span>${kn?'ಲೈವ್ ಪರಿಶೀಲನೆ ನಡೆಯುತ್ತಿದೆ':'Inspecting the live website'}</b><p class="small muted">${mode==='email'?(kn?'ಕಳುಹಿಸಿದವರ ಡೊಮೇನ್‌ನ MX, SPF, DMARC ಮತ್ತು ಇಮೇಲ್‌ನಲ್ಲಿರುವ ಲಿಂಕ್‌ಗಳನ್ನು ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ…':'Checking the sender’s MX, SPF and DMARC records and the links inside the email…'):(kn?'ಮರುನಿರ್ದೇಶನಗಳು, ಡೊಮೇನ್ ವಯಸ್ಸು, DNS ಮತ್ತು ಪುಟದ ವಿಷಯ ನೋಡಲಾಗುತ್ತಿದೆ…':'Following redirects and checking domain age, DNS and what the page contains…')}</p></div><div class="skel" aria-hidden="true"><i style="height:56px"></i><i style="height:14px;width:70%"></i><i style="height:90px"></i></div>`;
+    return;
+  }
   if(last.pending){
     const kn=lang==='kn';
     if(ocrState.status==='error') v.innerHTML=`<div class="empty-state">${ico('warn')}<b style="color:var(--ink)">${kn?'ಪಠ್ಯ ಓದುವ ಎಂಜಿನ್ ಲೋಡ್ ಆಗಲಿಲ್ಲ':'Text recognition could not load'}</b><p>${ocrState.blocked?(kn?'ಈ ಮುನ್ನೋಟದಲ್ಲಿ ಪಠ್ಯ ಗುರುತಿಸುವಿಕೆಯ ಫೈಲ್‌ಗಳು ತಡೆಯಲ್ಪಟ್ಟಿವೆ. ಸೈಟ್ ಅನ್ನು ನೇರವಾಗಿ ತೆರೆದಾಗ ಇದು ಕೆಲಸ ಮಾಡುತ್ತದೆ. ಸದ್ಯಕ್ಕೆ ಪಠ್ಯವನ್ನು SMS ಟ್ಯಾಬ್‌ಗೆ ಅಂಟಿಸಿ.':'This preview blocks the text-recognition files. It works when the website is opened directly. For now, paste the text into the SMS tab.'):(kn?'ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕ ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ, ಅಥವಾ ಪಠ್ಯವನ್ನು SMS ಟ್ಯಾಬ್‌ಗೆ ಅಂಟಿಸಿ.':'Check your internet connection and try again, or paste the text into the SMS tab.')}</p><button class="btn sec sm" id="ocrRetry">${kn?'ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ':'Try again'}</button></div>`;
@@ -2449,7 +2707,7 @@ function renderVerdict(){
   const b = vband(s);
   const cflags=[...ctxFlags(), ...(last.flags||[])];
   const ex = explain({...last, flags:cflags}, s);
-  const col = b==='ctx' ? 'var(--warn)' : colorFor(s);
+  const col = (b==='ctx'||b==='unv') ? 'var(--warn)' : colorFor(s);
   const order={high:0,mid:1,low:2,safe:3};
   const flags=[...cflags].sort((a,c)=>order[a.sev]-order[c.sev] || c.w-a.w);
   const fic = {high:'x', mid:'warn', low:'info', safe:'ok'};
@@ -2459,6 +2717,7 @@ function renderVerdict(){
     <div class="res-top"><div class="res-ic ${b}">${ico(RESICON[b])}</div><div style="min-width:0"><div class="res-t ${b}">${t('v.'+b)}</div><p class="res-s">${t('v.'+b+'Sub')}</p></div><div class="score"><b style="color:${col}">${s}</b><span>${t('risk')} / 100</span></div></div>
     <div class="meter" role="img" aria-label="${t('risk')} ${s}/100"><b style="width:${Math.max(3,s)}%; background:${col}"></b></div>
     <div class="block"><div class="block-h"><span>${t('sum.h')}</span>${canSpeak?`<button class="btn sec sm" id="ttsBtn">${speaking?t('ai.stop'):t('ai.listen')}</button>`:''}</div><div class="aisum"><p>${esc(sumText)}</p>${ex.type||ex.org?`<p class="meta">${ex.type?`${t('ai.type')}: ${esc(L(ex.type))}`:''}${ex.type&&ex.org?' · ':''}${ex.org?`${t('ai.imp')}: ${esc(ex.org)}`:''}</p>`:''}</div></div>
+    ${deepHTML(b, moves)}
     ${last.journey?journeyHTML():''}
     ${ctxHTML()}
     ${breakdownHTML(ex, b)}
@@ -2479,6 +2738,51 @@ function renderVerdict(){
   const tb=$('ttsBtn'); if(tb) tb.onclick=()=>speak(`${t('v.'+b)}. ${sumText} ${moves.slice(0,2).map(m=>L(m)).join(' ')}`);
   wireAppeal(s);
   vaAfterResult();
+}
+
+
+/* ---- detailed analysis of live checks ---- */
+function deepHTML(b, moves){
+  const items=(last && last.live)||[], mail=last && last.mail;
+  if(!items.length && !mail) return '';
+  const kn=lang==='kn', T=(en,k)=>kn?k:en;
+  const badge=(sev,txt)=>`<span class="badge ${sev}"><span class="dot"></span>${esc(txt)}</span>`;
+  const date=d=>{ try{ return new Date(d).toLocaleDateString(kn?'kn-IN':'en-IN',{day:'numeric',month:'short',year:'numeric'}); }catch(e){ return d; } };
+  let h='';
+  for(const it of items){
+    const r=it.rep||{}, d=it.d, page=r.ok && r.page, chain=r.chain||[];
+    const head = items.length>1 || mode==='email' ? `<p class="small muted" style="margin:6px 0 0">${T('Link','ಲಿಂಕ್')}: <span class="lk">${esc(it.url)}</span></p>` : '';
+    const redirect = chain.length>1
+      ? `<ol>${chain.map(c=>`<li><span class="lk">${esc(c.url)}</span> <span class="muted small">· ${c.status}${c.via==='meta'?T(' · page refresh',' · ಪುಟ ರಿಫ್ರೆಶ್'):c.via==='js'?T(' · script redirect',' · ಸ್ಕ್ರಿಪ್ಟ್ ಮರುನಿರ್ದೇಶನ'):''}</span></li>`).join('')}</ol><p>${T('Ends on','ಕೊನೆಗೆ ತಲುಪುವುದು')}: <b class="lk">${esc(d.final)}</b></p>`
+      : page ? `<p>${T('No redirects. Opens','ಮರುನಿರ್ದೇಶನ ಇಲ್ಲ. ತೆರೆಯುವುದು')} <span class="lk">${esc(d.final)}</span></p>` : `<p class="muted">${T('Not followed','ಪರಿಶೀಲಿಸಲಾಗಿಲ್ಲ')}: ${esc(L(reasonOf(r)))}.</p>`;
+    const age=r.rdap&&r.rdap.ageDays;
+    const reg = r.rdap ? `<p>${badge(age<90?'danger':age<365?'warn':'safe', age<90?T('New','ಹೊಸದು'):age<365?T('Under a year','ಒಂದು ವರ್ಷದೊಳಗೆ'):T('Established','ಹಳೆಯದು'))} ${r.rdap.created?`${T('Registered','ನೋಂದಣಿ')} ${esc(date(r.rdap.created))}`:''}${age!=null?` (${age} ${T('days ago','ದಿನಗಳ ಹಿಂದೆ')})`:''}</p>${r.rdap.registrar?`<p class="muted small">${T('Registrar','ರಿಜಿಸ್ಟ್ರಾರ್')}: ${esc(r.rdap.registrar)}</p>`:''}`
+      : `<p class="muted">${T('Registration record not available for','ನೋಂದಣಿ ದಾಖಲೆ ಲಭ್ಯವಿಲ್ಲ')} <span class="lk">${esc(d.fReg||'')}</span>.</p>`;
+    let https=''; try{ https=new URL(d.final).protocol==='https:'; }catch(e){}
+    const dns=r.dns;
+    const conn = `<p>${https?badge('safe','HTTPS'):badge('warn',T('No HTTPS','HTTPS ಇಲ್ಲ'))}${r.status?` ${T('Status','ಸ್ಥಿತಿ')} ${r.status}`:''}</p>${dns?`<p class="small">${dns.nx?T('Domain does not exist (NXDOMAIN)','ಡೊಮೇನ್ ಅಸ್ತಿತ್ವದಲ್ಲಿಲ್ಲ'):`IP: ${esc([...dns.a,...dns.aaaa].slice(0,3).join(', ')||'—')} · MX: ${esc(dns.mx.slice(0,2).join(', ')||'—')}`}</p>`:`<p class="muted small">${T('DNS lookup did not complete.','DNS ಪರಿಶೀಲನೆ ಪೂರ್ಣಗೊಳ್ಳಲಿಲ್ಲ.')}</p>`}`;
+    const content = page
+      ? `${page.title?`<p>${T('Title','ಶೀರ್ಷಿಕೆ')}: <b>${esc(page.title)}</b></p>`:''}${page.description?`<p class="small muted">${esc(page.description.slice(0,180))}</p>`:''}
+         <p class="small">${T('Forms','ಫಾರ್ಮ್‌ಗಳು')}: ${(page.forms||[]).length} · ${T('Outside scripts','ಹೊರಗಿನ ಸ್ಕ್ರಿಪ್ಟ್‌ಗಳು')}: ${(page.scripts||[]).length} · ${T('Downloads','ಡೌನ್‌ಲೋಡ್‌ಗಳು')}: ${(page.downloads||[]).length}${d.ml!=null?` · ML: ${Math.round(d.ml*100)}% ${T('scam','ವಂಚನೆ')}`:''}</p>
+         <div class="chips">${d.cats.length?d.cats.map(c=>badge(c.sev, L(c.label))).join(''):badge('safe',T('No risky content found','ಅಪಾಯಕಾರಿ ವಿಷಯ ಕಂಡುಬಂದಿಲ್ಲ'))}</div>`
+      : `<p>${badge('unv',T('Could not inspect the live website','ಲೈವ್ ವೆಬ್‌ಸೈಟ್ ಪರಿಶೀಲಿಸಲಾಗಲಿಲ್ಲ'))}</p><p class="small muted">${esc(L(reasonOf(r)))}.</p>${d.cats.length?`<div class="chips">${d.cats.map(c=>badge(c.sev, L(c.label))).join('')}</div>`:''}`;
+    h+=`${head}<section><h4>${T('Final URL & redirect chain','ಅಂತಿಮ URL ಮತ್ತು ಮರುನಿರ್ದೇಶನ ಸರಪಳಿ')}</h4>${redirect}</section>
+      <section><h4>${T('Domain age & registration','ಡೊಮೇನ್ ವಯಸ್ಸು ಮತ್ತು ನೋಂದಣಿ')}</h4>${reg}</section>
+      <section><h4>${T('Connection & hosting','ಸಂಪರ್ಕ ಮತ್ತು ಹೋಸ್ಟಿಂಗ್')}</h4>${conn}</section>
+      <section><h4>${T('Page & content inspection','ಪುಟ ಮತ್ತು ವಿಷಯ ಪರಿಶೀಲನೆ')}</h4>${content}</section>`;
+  }
+  if(mail){
+    const dn=mail.dns, row=(name,ok,txt)=>`<p>${badge(ok?'safe':'warn',name)} <span class="small">${esc(txt)}</span></p>`;
+    h=`<section><h4>${T('Sender & email authentication','ಕಳುಹಿಸಿದವರು ಮತ್ತು ಇಮೇಲ್ ದೃಢೀಕರಣ')}</h4>
+      <p class="small">From: <span class="lk">${esc(mail.from)}</span>${mail.replyTo?` · Reply-To: <span class="lk">${esc(mail.replyTo)}</span>`:''}${mail.returnPath?` · Return-Path: <span class="lk">${esc(mail.returnPath)}</span>`:''}</p>
+      ${dn ? (dn.nx ? `<p>${badge('danger',T('Domain does not exist','ಡೊಮೇನ್ ಅಸ್ತಿತ್ವದಲ್ಲಿಲ್ಲ'))}</p>` : row('MX', dn.mx.length, dn.mx.slice(0,2).join(', ')||T('none','ಇಲ್ಲ'))+row('SPF', !!dn.spf, dn.spf||T('none','ಇಲ್ಲ'))+row('DMARC', !!dn.dmarc && !/p=none/i.test(dn.dmarc), dn.dmarc||T('none','ಇಲ್ಲ')))
+          : `<p>${badge('unv',T('Not checked','ಪರಿಶೀಲಿಸಲಾಗಿಲ್ಲ'))}</p>`}
+      ${mail.rdap&&mail.rdap.ageDays!=null?`<p class="small">${T('Domain registered','ಡೊಮೇನ್ ನೋಂದಣಿ')} ${mail.rdap.ageDays} ${T('days ago','ದಿನಗಳ ಹಿಂದೆ')}</p>`:''}</section>`+h;
+  }
+  const src = items.some(it=>it.rep && it.rep.source==='worker') ? T('the Echchara inspector opened the page on its server','ಎಚ್ಚರ ಪರಿಶೀಲಕ ತನ್ನ ಸರ್ವರ್‌ನಲ್ಲಿ ಪುಟ ತೆರೆಯಿತು') : T('the page itself was not opened','ಪುಟವನ್ನು ತೆರೆಯಲಾಗಿಲ್ಲ');
+  h+=`<section><h4>${T('Verdict & next steps','ತೀರ್ಪು ಮತ್ತು ಮುಂದಿನ ಹೆಜ್ಜೆಗಳು')}</h4><p>${badge(b, t('v.'+b))}</p>${moves.slice(0,2).map(m=>`<p>${esc(L(m))}</p>`).join('')}</section>
+    <p class="small muted">${T(`Live checks: domain names were looked up with Google Public DNS and rdap.org; ${src}. Your message text is not sent.`,`ಲೈವ್ ಪರಿಶೀಲನೆ: ಡೊಮೇನ್ ಹೆಸರುಗಳನ್ನು Google Public DNS ಮತ್ತು rdap.org ಮೂಲಕ ನೋಡಲಾಗಿದೆ; ${src}. ನಿಮ್ಮ ಸಂದೇಶದ ಪಠ್ಯ ಕಳುಹಿಸಲಾಗುವುದಿಲ್ಲ.`)}</p>`;
+  return `<div class="block"><p class="block-h">${T('Detailed analysis','ವಿವರವಾದ ವಿಶ್ಲೇಷಣೆ')}</p><div class="deep">${h}</div></div>`;
 }
 
 /* ======================= Home ======================= */

@@ -1,7 +1,7 @@
 /* Echchara offline support.
    The page and everything it needs are cached, so checking a message works with no internet.
    Voice clips, fonts and the text/QR readers are cached the first time they are used. */
-const VERSION = 'echchara-v3';
+const VERSION = 'echchara-v4';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
