@@ -38,20 +38,24 @@ export const SITES = {
     '/': html('PM Kisan Reward', `<p>Claim ₹6,000 subsidy. Enter Aadhaar and OTP.</p>
        <form action="/go" method="post"><input name="aadhaar" placeholder="Aadhaar number"><input name="otp"></form>`),
   },
+  /* false-alarm guards: an old site with a normal login form, a short link to it, a shop page full of offers */
+  'old-portal.in': { '/login': html('Sign in · Old Portal', '<p>Welcome back. Sign in to your account to verify your details.</p><form action="/session" method="post"><input name="user"><input type="password" name="pass"></form>') },
+  'tinyurl.com': { '/oldportal': { status: 301, headers: { location: 'https://old-portal.in/login' } } },
+  'big-shop.in': { '/': html('Big Shop – Mega Sale', '<p>Congratulations! Exclusive offer: win big discounts, claim your free gift today, limited time deal, click now. Buy now and get cashback.</p>') },
   /* control: an old, ordinary site */
   'example-shop.in': { '/': html('Example Shop – Handmade Pottery', '<p>Hand-thrown mugs and plates from Channapatna.</p>') },
 };
 export const RDAP = {
   'royalwin777.com': rdapRec(20), 'win-daily.in': rdapRec(12), 'luckyspin-pro.com': rdapRec(9), 'mescom-billpay-support.in': rdapRec(6),
   'kisan-reward-claim.com': rdapRec(4), 'qr-reward.in': rdapRec(30), 'example-shop.in': rdapRec(2900), 'bit.ly': rdapRec(6000),
-  'mescom-alerts.in': rdapRec(15),
+  'mescom-alerts.in': rdapRec(15), 'old-portal.in': rdapRec(4000), 'tinyurl.com': rdapRec(8000), 'big-shop.in': rdapRec(3000),
 };
 /* DNS zone: name -> records. Names not listed are NXDOMAIN. */
 export const ZONE = {
   'royalwin777.com': { A: ['203.0.113.10'] }, 'win-daily.in': { A: ['203.0.113.11'] }, 'luckyspin-pro.com': { A: ['203.0.113.12'] },
   'mescom-billpay-support.in': { A: ['203.0.113.13'] }, 'qr-reward.in': { A: ['203.0.113.14'] }, 'kisan-reward-claim.com': { A: ['203.0.113.15'] },
   'example-shop.in': { A: ['203.0.113.16'], MX: ['10 mx.example-shop.in.'], TXT: ['v=spf1 mx -all'] }, '_dmarc.example-shop.in': { TXT: ['v=DMARC1; p=reject'] },
-  'bit.ly': { A: ['203.0.113.17'] }, 'collect-data.xyz': { A: ['203.0.113.18'] },
+  'bit.ly': { A: ['203.0.113.17'] }, 'old-portal.in': { A: ['203.0.113.20'] }, 'tinyurl.com': { A: ['203.0.113.21'] }, 'big-shop.in': { A: ['203.0.113.22'] }, 'collect-data.xyz': { A: ['203.0.113.18'] },
   // email sender domain: resolves, but has no MX, no SPF and no DMARC
   'mescom-alerts.in': { A: ['203.0.113.19'] },
   // a public-looking name that points into a private network (SSRF bait)

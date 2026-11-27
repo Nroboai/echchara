@@ -1649,12 +1649,16 @@ function deepAnalyze(rep, u){
   if(unverified){ add('unver','mid',.1,DL.unver,{en:`Echchara could not open this website to see what is on it (${reasonOf(rep).en}). A site that was not checked is not proof of safety.`,kn:`ಈ ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲಿ ಏನಿದೆ ಎಂದು ನೋಡಲು ಎಚ್ಚರಕ್ಕೆ ಸಾಧ್ಯವಾಗಲಿಲ್ಲ (${reasonOf(rep).kn}). ಪರಿಶೀಲಿಸದ ಸೈಟ್ ಸುರಕ್ಷಿತ ಎಂಬುದಕ್ಕೆ ಪುರಾವೆಯಲ್ಲ.`}); moves.push(DM.unver); }
   if(!rep || !rep.ok) return {flags, moves, cats, floor, ml, unverified, final, fReg};
   const chain=rep.chain||[];
-  if(chain.length>1 && u && fReg && fReg!==u.reg){
+  const age = rep.rdap && rep.rdap.ageDays;
+  // phishing and betting sites are almost always new: an old domain with no red flag in its own address gets the benefit of the doubt
+  const established = known || (age!=null && age>=730 && !(fUrl && !fUrl.error && fUrl.flags.some(f=>f.sev==='high')) && !(rep.threat||[]).some(t=>!t.error));
+  const resolved = !!(page && chain.length>1 && established);
+  if(chain.length>1 && u && fReg && fReg!==u.reg && established) add(null,'low',.03,DL.redir,{en:`This link ends on <code>${esc(fReg)}</code>, an established website.`,kn:`ಈ ಲಿಂಕ್ <code>${esc(fReg)}</code> ಎಂಬ ಹಳೆಯ, ಸ್ಥಾಪಿತ ವೆಬ್‌ಸೈಟ್ ತಲುಪುತ್ತದೆ.`});
+  else if(chain.length>1 && u && fReg && fReg!==u.reg){
     add('redir','mid',.25,DL.redir,{en:`This link passes through ${chain.length-1} redirect${chain.length>2?'s':''} and ends on <code>${esc(fReg)}</code>, not <code>${esc(u.reg)}</code>. Short links and redirects hide where you really end up.`,kn:`ಈ ಲಿಂಕ್ ${chain.length-1} ಮರುನಿರ್ದೇಶನಗಳ ಮೂಲಕ <code>${esc(fReg)}</code> ತಲುಪುತ್ತದೆ, <code>${esc(u.reg)}</code> ಅಲ್ಲ. ಸಂಕ್ಷಿಪ್ತ ಲಿಂಕ್‌ಗಳು ನಿಜವಾದ ತಾಣವನ್ನು ಮರೆಮಾಡುತ್ತವೆ.`});
     cat('Redirect','ಮರುನಿರ್ದೇಶನ','warn');
     if(fUrl && !fUrl.error) fUrl.flags.filter(f=>f.sev==='high'||f.sev==='mid').forEach(f=>flags.push({...f, why:{en:`Final site <code>${esc(fReg)}</code>: ${f.why.en}`,kn:`ಅಂತಿಮ ಸೈಟ್ <code>${esc(fReg)}</code>: ${f.why.kn||f.why.en}`}}));
   }
-  const age = rep.rdap && rep.rdap.ageDays;
   if(age!=null && !known){
     const when={en:`<code>${esc(fReg)}</code> was registered ${age} day${age===1?'':'s'} ago${rep.rdap.created?` (${esc(rep.rdap.created.slice(0,10))})`:''}. Scam and betting sites are set up quickly and thrown away within weeks.`,kn:`<code>${esc(fReg)}</code> ${age} ದಿನಗಳ ಹಿಂದೆ ನೋಂದಾಯಿಸಲಾಗಿದೆ. ವಂಚನೆ ಮತ್ತು ಬೆಟ್ಟಿಂಗ್ ಸೈಟ್‌ಗಳು ಕೆಲವೇ ವಾರಗಳಲ್ಲಿ ಬಂದು ಹೋಗುತ್ತವೆ.`};
     if(age<30) add('newdom','high',.4,DL.age30,when); else if(age<90) add('newdom','mid',.3,DL.age90,when); else if(age<365) add(null,'low',.08,DL.age365,when);
@@ -1669,7 +1673,8 @@ function deepAnalyze(rep, u){
   const hosts=[u&&u.host, fHost].filter(Boolean);
   if(page){
     const sens=[...new Set([...(page.sensitiveInputs||[]), ...(page.forms||[]).flatMap(f=>f.sensitive||[])])];
-    if(sens.length && !known){ add('creds','high',.4,DL.creds,{en:`The page has boxes for: ${sens.map(k=>SENS_NAMES[k].en).join(', ')}. Only type these on a site you opened yourself.`,kn:`ಪುಟದಲ್ಲಿ ಈ ವಿವರಗಳ ಬಾಕ್ಸ್‌ಗಳಿವೆ: ${sens.map(k=>SENS_NAMES[k].kn).join(', ')}. ನೀವೇ ತೆರೆದ ಸೈಟ್‌ನಲ್ಲಿ ಮಾತ್ರ ಟೈಪ್ ಮಾಡಿ.`}); moves.push(DM.creds); cat('Credential / OTP form','ಪಾಸ್‌ವರ್ಡ್ / OTP ಫಾರ್ಮ್','danger'); }
+    if(sens.length && established && !known) add(null,'low',0,DL.creds,{en:'This is a long-established website, so a sign-in box is normal here. Still check the address before you type.',kn:'ಇದು ಹಳೆಯ, ಸ್ಥಾಪಿತ ವೆಬ್‌ಸೈಟ್, ಹಾಗಾಗಿ ಸೈನ್-ಇನ್ ಬಾಕ್ಸ್ ಸಾಮಾನ್ಯ. ಆದರೂ ಟೈಪ್ ಮಾಡುವ ಮೊದಲು ವಿಳಾಸ ಪರಿಶೀಲಿಸಿ.'});
+    else if(sens.length && !known){ add('creds','high',.4,DL.creds,{en:`The page has boxes for: ${sens.map(k=>SENS_NAMES[k].en).join(', ')}. Only type these on a site you opened yourself.`,kn:`ಪುಟದಲ್ಲಿ ಈ ವಿವರಗಳ ಬಾಕ್ಸ್‌ಗಳಿವೆ: ${sens.map(k=>SENS_NAMES[k].kn).join(', ')}. ನೀವೇ ತೆರೆದ ಸೈಟ್‌ನಲ್ಲಿ ಮಾತ್ರ ಟೈಪ್ ಮಾಡಿ.`}); moves.push(DM.creds); cat('Credential / OTP form','ಪಾಸ್‌ವರ್ಡ್ / OTP ಫಾರ್ಮ್','danger'); }
     const fx=(page.forms||[]).find(f=>f.actionDomain && f.actionDomain!==fReg && (f.sensitive||[]).length);
     if(fx) add('formx','high',.4,DL.formx,{en:`What you type is sent to <code>${esc(fx.actionDomain)}</code>, a different site from <code>${esc(fReg)}</code>.`,kn:`ನೀವು ಟೈಪ್ ಮಾಡಿದ್ದು <code>${esc(fx.actionDomain)}</code> ಗೆ ಹೋಗುತ್ತದೆ, <code>${esc(fReg)}</code> ಗೆ ಅಲ್ಲ.`});
     const apks=(page.downloads||[]).filter(x=>/\.(apk|xapk|apks)(\?|#|$)/i.test(x)), files=(page.downloads||[]).filter(x=>!apks.includes(x));
@@ -1682,7 +1687,7 @@ function deepAnalyze(rep, u){
     if(claimed && !known && fReg && !fReg.includes(BRAND_NAMES[claimed])){ add('brand','high',.45,DL.brand,{en:`The page uses the name “${esc(claimed.replace(/\b\w/g,x=>x.toUpperCase()))}” but is hosted on <code>${esc(fReg)}</code>, which that organisation does not own.`,kn:`ಪುಟ “${esc(claimed)}” ಹೆಸರು ಬಳಸುತ್ತದೆ, ಆದರೆ ಅದು <code>${esc(fReg)}</code> ನಲ್ಲಿದೆ, ಅದು ಆ ಸಂಸ್ಥೆಯದ್ದಲ್ಲ.`}); cat('Brand claim mismatch','ಬ್ರ್ಯಾಂಡ್ ಹೆಸರಿನ ದುರುಪಯೋಗ','danger'); }
     if(ptxt.length>20){
       const a=analyzeText(ptxt); const bad=a.flags.filter(f=>f.sev==='high'||f.sev==='mid');
-      if(bad.length && !known) add('pagetext',bad.some(f=>f.sev==='high')?'high':'mid',Math.min(.45,a.score/100*.7),DL.pagetext,{en:`The page itself says things scammers say: ${bad.slice(0,3).map(f=>f.label.en).join('; ')}.`,kn:`ಪುಟದಲ್ಲೇ ವಂಚಕರ ಮಾತುಗಳಿವೆ: ${bad.slice(0,3).map(f=>f.label.kn||f.label.en).join('; ')}.`});
+      if(bad.length && !established) add('pagetext',bad.some(f=>f.sev==='high')?'high':'mid',Math.min(.45,a.score/100*.7),DL.pagetext,{en:`The page itself says things scammers say: ${bad.slice(0,3).map(f=>f.label.en).join('; ')}.`,kn:`ಪುಟದಲ್ಲೇ ವಂಚಕರ ಮಾತುಗಳಿವೆ: ${bad.slice(0,3).map(f=>f.label.kn||f.label.en).join('; ')}.`});
       if(typeof predictNB==='function') ml=predictNB(NB, ptxt);
     }
     if(rep.status>=400) add(null,'low',.05,DL.httperr,{en:`The server answered with status ${rep.status}.`,kn:`ಸರ್ವರ್ ಸ್ಥಿತಿ ${rep.status} ಎಂದು ಉತ್ತರಿಸಿತು.`});
@@ -1692,17 +1697,20 @@ function deepAnalyze(rep, u){
     const bh=hosts.map(bettingHost).find(Boolean);
     if(bh){ floor=Math.max(floor,45); moves.unshift(DM.bet); cat('Betting / gambling','ಬೆಟ್ಟಿಂಗ್ / ಜೂಜು','danger'); }
   }
-  return {flags, moves, cats, floor, ml, unverified, final, fReg};
+  return {flags, moves, cats, floor, ml, unverified, final, fReg, resolved};
 }
 const uniqFlags = fl => { const seen=new Set(); return fl.filter(f=>{ const k=f.label.en+'|'+(f.id||''); if(seen.has(k)) return false; seen.add(k); return true; }); };
 /* merges a base result with live findings for one or more inspected links */
 function withLive(base, items, extra={}){
   const deep=items.map(it=>it.d);
-  const flags=uniqFlags([...(extra.flags||[]), ...deep.flatMap(d=>d.flags), ...(base.flags||[])]);
+  let bflags=base.flags||[], bscore=(base.score||0)/100;
+  const sh=deep.some(d=>d.resolved) && bflags.find(f=>f.label.en==='Shortened link');  // destination is now known and established
+  if(sh){ bflags=bflags.filter(f=>f!==sh); bscore=Math.max(0, 1-(1-bscore)/(1-sh.w)); }
+  const flags=uniqFlags([...(extra.flags||[]), ...deep.flatMap(d=>d.flags), ...bflags]);
   let moves=[...new Map([...deep.flatMap(d=>d.moves), ...(extra.moves||[]), ...(base.moves||[])].map(m=>[m.en,m])).values()];
   if(moves.includes(DM.creds)) moves=moves.filter(m=>m.en!=='Do not enter passwords or card details on this site.');  // older, vaguer duplicate
-  const score=combine([(base.score||0)/100, ...deep.flatMap(d=>d.flags.map(f=>f.w)), ...(extra.flags||[]).map(f=>f.w)]);
-  const ml = deep.map(d=>d.ml).find(x=>x!=null) ?? base.ml ?? null;
+  const score=combine([bscore, ...deep.flatMap(d=>d.flags.map(f=>f.w)), ...(extra.flags||[]).map(f=>f.w)]);
+  const ml = base.ml ?? null;  // the SMS-trained model misreads shop pages as spam, so page text only shows its score in the panel
   return {...base, score, flags, moves, ml, floor:Math.max(0, ...deep.map(d=>d.floor), extra.floor||0), unverified: deep.some(d=>d.unverified) || !!extra.unverified, live:items, ...(extra.mail?{mail:extra.mail}:{})};
 }
 /* starts (or reads) live checks for these links; returns null while any is still running */

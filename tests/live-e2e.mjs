@@ -83,6 +83,15 @@ try {
   r = await scan(CFG_LIVE, `${setMode('url')} inputs.url='https://example-shop.in/'; runScan(true);`);
   check('control: an old, ordinary site that was inspected stays "Looks safe"', r.band === 'safe' && !r.unverified, r);
 
+  r = await scan(CFG_LIVE, `${setMode('url')} inputs.url='https://old-portal.in/login'; runScan(true);`);
+  check('false alarm guard: login form on an 11-year-old site is not flagged', r.band === 'safe', r);
+
+  r = await scan(CFG_LIVE, `${setMode('url')} inputs.url='https://tinyurl.com/oldportal'; runScan(true);`);
+  check('false alarm guard: short link ending on an established site is not Dangerous', r.band === 'safe' && r.chain.join('>') === 'tinyurl.com>old-portal.in', r);
+
+  r = await scan(CFG_LIVE, `${setMode('url')} inputs.url='https://big-shop.in/'; runScan(true);`);
+  check('false alarm guard: offer-heavy shop page on an old domain stays safe', r.band === 'safe', r);
+
   const errs = await ab('errors');
   check('no JavaScript errors on the page', !errs || !/error/i.test(errs), errs || 'none');
 } finally {
