@@ -1,7 +1,8 @@
 name: Build Android app
 # Builds and tests the APK on every push and keeps it as a downloadable artifact.
-# Releases are published by hand with the project's signing key, so installed
-# copies of the app can update in place instead of having to be uninstalled.
+# With the signing secrets set, the APK is signed with the project's release key.
+# Running it by hand (Actions → Build Android app → Run workflow) also publishes it as a
+# GitHub Release v<versionName> with Echchara.apk, the file the website's "Get the app" button downloads.
 
 on:
   push:
@@ -12,7 +13,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -24,7 +25,21 @@ jobs:
           distribution: temurin
           java-version: '17'
       - uses: gradle/actions/setup-gradle@v4
+      - name: Write the release signing key
+        if: github.event_name != 'pull_request'
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.p12"
+            echo "ECHCHARA_KEYSTORE=$RUNNER_TEMP/release.p12" >> "$GITHUB_ENV"
+          else
+            echo "::warning::No signing secrets set, so this APK uses the debug key and phones will warn about it."
+          fi
       - name: Build the APK
+        env:
+          ECHCHARA_KEYSTORE_PASSWORD: ${{ github.event_name != 'pull_request' && secrets.ANDROID_KEYSTORE_PASSWORD || '' }}
+          ECHCHARA_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
         run: ./gradlew --no-daemon testReleaseUnitTest assembleRelease
       - name: Name it Echchara.apk
         run: cp app/build/outputs/apk/release/app-release.apk Echchara.apk
@@ -32,3 +47,10 @@ jobs:
         with:
           name: Echchara-apk
           path: Echchara.apk
+      - name: Publish the release
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v="v$(grep -oP 'versionName "\K[^"]+' app/build.gradle)"
+          gh release create "$v" Echchara.apk --target "$GITHUB_SHA" --title "Echchara $v" --notes "Android app for Echchara, signed with the project release key. If an older Echchara is installed, uninstall it first (the signing key changed)." --latest

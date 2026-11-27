@@ -16,12 +16,24 @@ android {
         versionName "1.2"
     }
 
+    signingConfigs {
+        // CI writes the project key from GitHub secrets; see .github/workflows/android.yml
+        release {
+            storeFile file(System.getenv('ECHCHARA_KEYSTORE') ?: 'release.p12')
+            storeType 'pkcs12'
+            storePassword System.getenv('ECHCHARA_KEYSTORE_PASSWORD')
+            keyAlias System.getenv('ECHCHARA_KEY_ALIAS') ?: 'echchara'
+            keyPassword System.getenv('ECHCHARA_KEYSTORE_PASSWORD')
+        }
+    }
+
     buildTypes {
         release {
             minifyEnabled true
             shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
-            signingConfig signingConfigs.debug
+            // without the key (local builds) the debug key is used, as before
+            signingConfig System.getenv('ECHCHARA_KEYSTORE_PASSWORD') ? signingConfigs.release : signingConfigs.debug
         }
     }
     compileOptions {
