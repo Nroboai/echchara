@@ -1,16 +1,48 @@
-# Echchara (ಎಚ್ಚರ) – scam shield for Karnataka
+<div align="center">
 
-Echchara is an Android app that warns people about phishing and fraud **before** they click, pay or share a code. It works in **Kannada and English**, and every check runs on the phone. The website also reads **Hindi, Tamil, Telugu and Malayalam**, including messages that mix them with English.
+<img src="docs/icon-512.png" alt="Echchara logo" width="112" />
 
-Built for **Build4Karnataka 2026 · PS4: AI-Powered Phishing and Online Fraud Detection**.
+# Echchara · ಎಚ್ಚರ
 
-## Download
+### Scam shield for Karnataka. Warns you **before** you click, pay or share a code, in Kannada and English.
 
-**[⬇ Download the latest Echchara.apk](../../releases/latest/download/Echchara.apk)** (Android 10 or newer, about 2 MB)
+<p>
+  <a href="https://nroboai.github.io/echchara/"><img src="https://img.shields.io/badge/Open_the_website-132A55?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Open the website" height="42" /></a>
+  &nbsp;
+  <a href="https://github.com/Nroboai/echchara/releases/latest/download/Echchara.apk"><img src="https://img.shields.io/badge/Download_Android_app-1F8A4C?style=for-the-badge&logo=android&logoColor=white" alt="Download the Android app" height="42" /></a>
+</p>
 
-**🌐 Website:** https://nroboai.github.io/echchara/ — check SMS, WhatsApp messages, emails, links, websites, screenshots, QR codes and job offers in the browser, plus the Learn & Play scam simulator. The website source is in [`docs/index.html`](docs/index.html).
+<p>
+  <img src="https://img.shields.io/github/v/release/Nroboai/echchara?label=app&color=132A55" alt="Latest app release" />
+  <img src="https://img.shields.io/badge/Android-10%2B-1F8A4C?logo=android&logoColor=white" alt="Android 10 or newer" />
+  <img src="https://img.shields.io/badge/languages-Kannada%20%C2%B7%20English%20%2B4-C0392B" alt="Kannada, English and 4 more" />
+  <img src="https://img.shields.io/badge/size-2%20MB-555" alt="About 2 MB" />
+  <img src="https://img.shields.io/badge/Build4Karnataka%202026-PS4-F39C12" alt="Build4Karnataka 2026, PS4" />
+</p>
 
-**🔊 Voice help (Kannada and English):** the **Listen** button on every page reads the page and every result aloud, and **Speak the message** lets someone say a message instead of typing it. Built for people who find reading hard. Kannada uses 181 recorded clips (`docs/voice/kn/`), so it works on every phone and computer, even without a Kannada voice installed.
+**Built for Build4Karnataka 2026 · PS4: AI-Powered Phishing and Online Fraud Detection**
+
+</div>
+
+<table>
+  <tr>
+    <td width="66%"><img src=".github/assets/check.png" alt="A fake BESCOM power-cut SMS marked Dangerous, 90 out of 100, with the reasons" /></td>
+    <td width="34%"><img src=".github/assets/mobile-kn.png" alt="The home page in Kannada on a phone" /></td>
+  </tr>
+  <tr>
+    <td><img src=".github/assets/analysis.png" alt="Detailed analysis of a link: redirect chain, domain age, DNS and page inspection" /></td>
+    <td valign="top"><br /><b>Check anything</b>: SMS, WhatsApp, email, links, websites, screenshots, QR codes and job offers.<br /><br /><b>Live link inspection</b>: follows every redirect, checks domain age and DNS, and reads the real page.<br /><br /><b>Listen in Kannada or English</b>: every result is read aloud.</td>
+  </tr>
+</table>
+
+## Get it
+
+| | |
+|---|---|
+| 🌐 **Website** | **https://nroboai.github.io/echchara/** — no install. Check SMS, WhatsApp messages, emails, links, websites, screenshots, QR codes and job offers, plus the Learn & Play scam simulator. Reads **Kannada, English, Hindi, Tamil, Telugu and Malayalam**, including messages that mix them with English. Source: [`docs/index.html`](docs/index.html). |
+| 📱 **Android app** | **[⬇ Echchara.apk](https://github.com/Nroboai/echchara/releases/latest/download/Echchara.apk)** (Android 10 or newer, about 2 MB). Warns about scam SMS and calls in real time, on the phone. [All releases](https://github.com/Nroboai/echchara/releases) |
+| 🔊 **Voice help** | The **Listen** button reads every page and result aloud, and **Speak the message** lets someone say a message instead of typing it. 215 recorded clips each in Kannada and English (`docs/voice/`), so it works on every phone, even without a Kannada voice installed. |
+| 🔎 **Live inspector** | A small Cloudflare Worker ([`worker/`](worker/)) opens links safely on a server: it follows redirects, reads the page (OTP or card forms, fake brands, APK downloads, betting content) and checks domain age and DNS. Sites it cannot check are shown as **Unverified**, never as safe. |
 
 ## What it does
 
@@ -37,7 +69,7 @@ Built for **Build4Karnataka 2026 · PS4: AI-Powered Phishing and Online Fraud De
 2. **ML classifier** (website): a logistic-regression model trained on 4,460 messages from the public UCI SMS Spam Collection plus Karnataka and Indian-language examples. On 1,114 real SMS it never saw: 98.1% accuracy, 0.7% false alarms. The Android app uses a Naive Bayes model on the same features.
 3. **Explanation engine**: a plain-language summary in Kannada or English, the scam type, and who the scammer is pretending to be.
 
-Echchara itself uploads nothing and stores no audio. Speech-to-text uses the phone's speech recognition service, which on many phones works online unless offline speech packs are installed.
+Message text never leaves the device, and Echchara stores no audio. Link checks send only the web address to the Echchara inspector, and domain names to Google Public DNS and rdap.org. Speech-to-text uses the phone's speech recognition service, which on many phones works online unless offline speech packs are installed.
 
 **Phone Shield permissions.** *Usage access* lets Echchara see which app comes to the front, and it only looks during an unknown call or in the 20 minutes after a scam warning. *Notification access* is used only for the chat and mail apps listed above. *See all apps* is used by the app check. Everything stays on the phone.
 
