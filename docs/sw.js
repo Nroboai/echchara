@@ -1,7 +1,7 @@
 /* Echchara offline support.
    The page and everything it needs are cached, so checking a message works with no internet.
    Voice clips, fonts and the text/QR readers are cached the first time they are used. */
-const VERSION = 'echchara-v4';
+const VERSION = 'echchara-v5';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
@@ -18,10 +18,13 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
+  if (url.pathname.endsWith('.apk')) return;  // the app download goes straight to the network, never through the cache
   // the page itself: try the network first so updates arrive, fall back to the cached copy offline
   if (req.mode === 'navigate' || (url.origin === location.origin && url.pathname.endsWith('/index.html'))) {
     e.respondWith(fetch(req).then(res => {
-      const copy = res.clone(); caches.open(VERSION).then(c => c.put('./index.html', copy)); return res;
+      // only an HTML page may replace the cached copy of the site
+      if ((res.headers.get('content-type') || '').includes('text/html')) { const copy = res.clone(); caches.open(VERSION).then(c => c.put('./index.html', copy)); }
+      return res;
     }).catch(() => caches.match('./index.html')));
     return;
   }

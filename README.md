@@ -9,7 +9,7 @@
 <p>
   <a href="https://nroboai.github.io/echchara/"><img src="https://img.shields.io/badge/Open_the_website-132A55?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Open the website" height="42" /></a>
   &nbsp;
-  <a href="https://github.com/Nroboai/echchara/releases/latest/download/Echchara.apk"><img src="https://img.shields.io/badge/Download_Android_app-1F8A4C?style=for-the-badge&logo=android&logoColor=white" alt="Download the Android app" height="42" /></a>
+  <a href="https://nroboai.github.io/echchara/Echchara.apk"><img src="https://img.shields.io/badge/Download_Android_app-1F8A4C?style=for-the-badge&logo=android&logoColor=white" alt="Download the Android app" height="42" /></a>
 </p>
 
 <p>
@@ -40,7 +40,7 @@
 | | |
 |---|---|
 | 🌐 **Website** | **https://nroboai.github.io/echchara/** — no install. Check SMS, WhatsApp messages, emails, links, websites, screenshots, QR codes and job offers, plus the Learn & Play scam simulator. Reads **Kannada, English, Hindi, Tamil, Telugu and Malayalam**, including messages that mix them with English. Source: [`docs/index.html`](docs/index.html). |
-| 📱 **Android app** | **[⬇ Echchara.apk](https://github.com/Nroboai/echchara/releases/latest/download/Echchara.apk)** (Android 10 or newer, about 2 MB). Warns about scam SMS and calls in real time, on the phone. [All releases](https://github.com/Nroboai/echchara/releases) |
+| 📱 **Android app** | **[⬇ Echchara.apk](https://nroboai.github.io/echchara/Echchara.apk)** (Android 10 or newer, about 2 MB). Warns about scam SMS and calls in real time, on the phone. [All releases](https://github.com/Nroboai/echchara/releases) |
 | 🔊 **Voice help** | The **Listen** button reads every page and result aloud, and **Speak the message** lets someone say a message instead of typing it. 215 recorded clips each in Kannada and English (`docs/voice/`), so it works on every phone, even without a Kannada voice installed. |
 | 🔎 **Live inspector** | A small Cloudflare Worker ([`worker/`](worker/)) opens links safely on a server: it follows redirects, reads the page (OTP or card forms, fake brands, APK downloads, betting content) and checks domain age and DNS. Sites it cannot check are shown as **Unverified**, never as safe. |
 
